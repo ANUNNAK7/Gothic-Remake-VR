@@ -1,0 +1,7 @@
+{
+  "name": "GothicVRBridge",
+  "title": "GothicVR Inventory Bridge",
+  "author": "GothicVR",
+  "description": "Read-only quick-slot access for the GothicVR wheel.",
+  "modVersion": "0.1.0"
+}

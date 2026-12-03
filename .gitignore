@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.qa/
+*.log
+*.dmp
+*.pdb
+*.exe
+*.dll
+GothicVR-*-Release/
+GothicVR-*/content/
+GothicVR-*/audio/
+GothicVR-*/voice/
+GothicVR-*/plugins/
+installer/cursor/bin/

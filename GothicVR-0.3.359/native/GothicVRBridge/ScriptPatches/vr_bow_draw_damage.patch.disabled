@@ -1,0 +1,16 @@
+--- a/Script/GAS/Calculations/Damage.as
++++ b/Script/GAS/Calculations/Damage.as
+@@ -276,1 +276,13 @@
+                         float BowStretch = Math::Max(0.2f,hitData.BowStretch);
++                        if (sourceCharacter != nullptr && sourceCharacter.IsPlayerControlled() &&
++                            weaponUsed.GetItemType().MatchesTag(GameplayTag::Item_Weapon_Bow))
++                        {
++                            auto VR = UGothicVRInventoryBridge.GetDefaultObject().Runtime;
++                            if (IsValid(VR) && !VR.BowFlights.IsEmpty())
++                            {
++                                FHitResult VRHit;
++                                contextHandle.GetHitResult(VRHit);
++                                BowStretch = Math::Max(0.2f, VR.ResolveBowDraw(sourceCharacter, weaponUsed,
++                                    contextHandle.EffectCauser, target, VRHit, BowStretch));
++                            }
++                        }

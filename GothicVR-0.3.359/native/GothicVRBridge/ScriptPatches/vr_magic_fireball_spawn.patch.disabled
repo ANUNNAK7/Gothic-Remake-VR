@@ -1,0 +1,8 @@
+--- a/Script/GAS/Abilities/Spells/Spells/Fire/GA_Spell_Fireball.as
++++ b/Script/GAS/Abilities/Spells/Spells/Fire/GA_Spell_Fireball.as
+@@ -78,3 +78,5 @@
+     FVector GetSpawnPositionServer_Scriptable(AGothicCharacter owner, TSubclassOf<UObject> actorToSpawnClass) const
+     {
++        auto VR = UGothicVRInventoryBridge.GetDefaultObject();
++        if (VR.HasVRMagicPose(owner)) return VR.GetVRProjectileSpawnOrigin();
+         const auto spellConfig = GetSpellConfigurationContainer().GetSpellConfig();
