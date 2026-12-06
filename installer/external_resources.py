@@ -8,6 +8,8 @@ import tempfile
 import urllib.request
 import zipfile
 
+from player_text import text
+
 
 UEVR_URL = "https://github.com/praydog/UEVR-nightly/releases/download/nightly-01143-4ee5c6b6162dee2291fc75f9dfc57667f6d45a2d/uevr.zip"
 UEVR_HASH = "4cd6932d1d01168178aef70499d40b101ea6f19868cf76099d8e0087ef8dc6d8"
@@ -28,30 +30,29 @@ def official_archive(folder):
         supplied = folder / "uevr.zip"
         if supplied.exists():
             if not matches(supplied, UEVR_HASH):
-                raise ValueError("The uevr.zip beside Setup.exe is not the verified UEVR nightly 01143 archive.")
+                raise ValueError(text("uevr_local"))
             return supplied
     cache = Path(os.environ["LOCALAPPDATA"]) / "GothicVR/SetupCache"
     cache.mkdir(parents=True, exist_ok=True)
     target = cache / "UEVR-01143.zip"
     if matches(target, UEVR_HASH):
         return target
-    print("Downloading verified UEVR nightly 01143 from praydog on GitHub (39 MB)…", flush=True)
-    request = urllib.request.Request(UEVR_URL, headers={"User-Agent":"GothicVR-Setup/0.3.359"})
+    print(text("downloading"), flush=True)
+    request = urllib.request.Request(UEVR_URL, headers={"User-Agent":"GothicVR-Setup/0.3.374"})
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         part = Path(tmp)/"uevr.zip"
         try:
             with urllib.request.urlopen(request, timeout=45) as src, part.open("xb") as dst:
                 if not src.geturl().startswith("https://"):
-                    raise ValueError("UEVR requires an HTTPS download.")
+                    raise ValueError(text("https"))
                 while block := src.read(256 * 1024):
                     if dst.tell() + len(block) > UEVR_BYTES:
-                        raise ValueError("The UEVR response exceeded the expected size.")
+                        raise ValueError(text("size"))
                     dst.write(block)
         except OSError as exc:
-            raise RuntimeError("Could not download UEVR. Get nightly 01143 from praydog on GitHub, "
-                               "place the original uevr.zip beside Setup.exe and retry.") from exc
+            raise RuntimeError(text("download_fail")) from exc
         if part.stat().st_size != UEVR_BYTES or not matches(part, UEVR_HASH):
-            raise ValueError("UEVR failed verification. Get the original uevr.zip from the release linked in Install.md.")
+            raise ValueError(text("uevr_verify"))
         os.replace(part, target)
     return target
 
@@ -68,7 +69,7 @@ def uevr_plan(app, stage, downloads, hashes):
             with original.open(name) as src, source.open("xb") as dst:
                 shutil.copyfileobj(src, dst)
             if not matches(source, hashes[name]):
-                raise ValueError("Unexpected UEVR member: " + name)
+                raise ValueError(text("uevr_member", name))
             plan.append((runtime/name, source))
     return plan
 
@@ -99,17 +100,17 @@ def optional_plan(game, profile, source, stage, manifest):
                     copy.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(imported/name, copy)
                     if not matches(copy, digest):
-                        raise ValueError("Optional asset failed SHA-256: " + str(imported/name))
+                        raise ValueError(text("asset_sha", imported/name))
                     staged.append((dst, copy))
                     satisfied.add(name)
         # Container parts and their metadata are published as a group. A partial set
         # from a local source should not leave a half-installed Unreal container.
         if supplied and group in ("Paks/~mods", "GothicVRPreparedParts") and len(satisfied) != len(files):
-            raise ValueError("Incomplete optional asset group: " + group + ". Finish preparation and retry.")
+            raise ValueError(text("incomplete", group))
         plan.extend(staged)
         available[group] = satisfied
     if source and not found_source:
-        raise ValueError("No matching optional assets in that folder. Select a prepared output or a Gothic game folder.")
+        raise ValueError(text("no_assets"))
     voices = [v for v in manifest["voices"] if v["file"] in available["GothicVRVoices"]]
     tracks = {n:manifest["groups"]["GothicVRLuteCache"][n] for n in sorted(available["GothicVRLuteCache"])}
     for filename, data in (("gothic_vr_understood.json", {"schema":1,"clips":voices}),
@@ -118,4 +119,4 @@ def optional_plan(game, profile, source, stage, manifest):
         file.write_text(json.dumps(data,ensure_ascii=False),encoding="utf-8")
         plan.append((profile/"data"/filename,file))
     complete = sum(len(names)==len(manifest["groups"][group]) for group,names in available.items())
-    return plan, f"Optional asset groups complete: {complete} of {len(available)}."
+    return plan, text("groups", complete, len(available))

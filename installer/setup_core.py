@@ -16,6 +16,7 @@ import zipfile
 from pathlib import Path
 
 from win_game import processes
+from player_text import text
 
 PACKAGE = Path(__file__).resolve().parent
 RELEASE = (PACKAGE / "release.txt").read_text("ascii").strip() if (PACKAGE / "release.txt").is_file() else "0.3.291"
@@ -65,7 +66,7 @@ def known_folder(csidl):
     buf = ctypes.create_unicode_buffer(32768)
     result = ctypes.windll.shell32.SHGetFolderPathW(None, csidl, None, 0, buf)
     if result:
-        raise OSError("Could not locate the Windows folder for ID " + hex(csidl))
+        raise OSError(text("windows_folder", hex(csidl)))
     return Path(buf.value)
 
 
@@ -83,13 +84,13 @@ def extract_stem(bank, name, folder, tool=None):
     result = subprocess.run([str(tool), "audio", "extract", "--bank", str(bank), "--sample", name,
                              "--out", str(folder)], capture_output=True, creationflags=CREATE_HIDDEN)
     if result.returncode:
-        raise RuntimeError("Could not read Music.bank. " + result.stderr.decode("utf-8", "replace")[-500:])
+        raise RuntimeError(text("bank",result.stderr.decode("utf-8", "replace")[-500:]))
     files = [p for p in folder.glob("*.wav") if re.fullmatch(r"(?:[0-9]+_)?" + name, p.stem)]
     if len(files) != 1:
-        raise ValueError("Could not find a unique track in Music.bank named " + name)
+        raise ValueError(text("track",name))
     with wave.open(str(files[0]), "rb") as src:
         if src.getnframes() < 48000 or src.getsampwidth() != 2:
-            raise ValueError("Unexpected WAV format for " + name)
+            raise ValueError(text("wav",name))
     return files[0]
 
 
@@ -202,7 +203,7 @@ class Changes:
         if old:
             shutil.copy2(target, old)
             if sha(old) != sha(target):
-                raise OSError("Could not verify the backup of " + str(target))
+                raise OSError(text("backup",target))
         row = dict(path=str(target), old=old.name if old else None, new=sha(source) if source else None)
         self.rows.append(row)
         # Record the operation before publishing its file. Rewriting the whole
@@ -217,7 +218,7 @@ class Changes:
             try:
                 shutil.copyfile(source, part)
                 if sha(Path(part)) != row["new"]:
-                    raise OSError("Checksum mismatch for " + str(target))
+                    raise OSError(text("checksum",target))
                 os.replace(part, target)
             finally:
                 Path(part).unlink(missing_ok=True)
@@ -243,17 +244,17 @@ class Changes:
 def install(roots, desktop=False, resources=None, downloads=None):
     game = roots["game"]
     if not (game / GAME_EXE).is_file() or not (game / BANK).is_file():
-        raise ValueError("Select the Gothic 1 Remake folder containing the Steam game.")
+        raise ValueError(text("wrong_game"))
 
     def require_closed():
         if any(path is None or path.resolve() == (game / GAME_EXE).resolve() for _, path in processes(GAME_EXE.name)):
-            raise RuntimeError("Save your game, close Gothic and retry setup.")
+            raise RuntimeError(text("close"))
 
     version = game / "G1R/Version/version.txt"
     if not version.is_file() or version.read_text("utf-16").strip() != "Build106_CL176207":
-        raise ValueError("Unsupported Gothic build. This installer requires Build106_CL176207.")
+        raise ValueError(text("build"))
     require_closed()
-    print("Verifying package files…", flush=True)
+    print(text("verify"), flush=True)
     entries = json.loads((PACKAGE / "files.json").read_text("utf-8"))
     changes = Changes(roots["backups"])
     with tempfile.TemporaryDirectory(prefix="GothicVR-setup-") as folder:
@@ -264,7 +265,7 @@ def install(roots, desktop=False, resources=None, downloads=None):
             sources.update(prepare(PACKAGE, stage, entries, game))
         for row in entries:
             if sha(sources[row["file"]]) != row["sha256"]:
-                raise ValueError("Damaged package file: " + row["file"])
+                raise ValueError(text("damaged",row["file"]))
         archive = sources.get("tools/uevr.zip")
         if archive is not None and sha(archive) != UEVR_HASH:
             raise ValueError("The UEVR 01143 archive is damaged.")
@@ -295,13 +296,13 @@ def install(roots, desktop=False, resources=None, downloads=None):
         for legacy in json.loads((PACKAGE / "retired.json").read_text("utf-8")):
             group = legacy.get("group", "game")
             if group not in ("game", "profile"):
-                raise ValueError("Unknown target for retired module: " + group)
+                raise ValueError(text("legacy_target",group))
             active = roots[group] / legacy["target"]
             if active.is_file():
                 if sha(active) not in legacy["hashes"]:
                     if group == "profile" and legacy.get("preserve_modified") is True:
                         continue
-                    raise ValueError("A legacy module has been modified. Back it up outside the Mods folder before retrying: " + str(active))
+                    raise ValueError(text("legacy",active))
                 plan.append((active, None))
         if archive is not None:
             print("Extracting UEVR…", flush=True)
@@ -311,7 +312,7 @@ def install(roots, desktop=False, resources=None, downloads=None):
                     with z.open(name) as inp, src.open("wb") as out:
                         shutil.copyfileobj(inp, out)
                     plan.append((roots["app"] / "UEVR" / name, src))
-        print("Preparing four lute tracks from your copy of Gothic…", flush=True)
+        print(text("lutes"), flush=True)
         cache = game / "G1R/Content/GothicVRLuteCache"
         marker = roots["profile"] / "data/gothic_vr_lute_cache.json"
         bank_hash = sha(game / BANK).upper()
@@ -347,9 +348,9 @@ def install(roots, desktop=False, resources=None, downloads=None):
         new_ini.write_bytes(enable_bridge(ini.read_bytes() if ini.exists() else b""))
         plan.append((ini, new_ini))
         cfg = stage / "installation.json"
-        cfg.write_text(json.dumps(dict(game=str(game)), ensure_ascii=False), encoding="utf-8")
+        cfg.write_text(json.dumps(dict(game=str(game), language=os.environ.get("GOTHICVR_UI_LANGUAGE", "en")), ensure_ascii=False), encoding="utf-8")
         plan.append((roots["app"] / "installation.json", cfg))
-        print("Installing the mod, controller profile and mouse helper…", flush=True)
+        print(text("installing"), flush=True)
         require_closed()
         try:
             for dst, src in plan:
@@ -359,14 +360,20 @@ def install(roots, desktop=False, resources=None, downloads=None):
                 prepared = prepare_shortcut(stage, roots["app"] / "GothicVR.exe", dst)
                 if prepared:
                     changes.change(dst, prepared)
+            chooser = roots["app"] / "GothicVRRuntime.exe"
+            if chooser.is_file():
+                dst = roots["programs"] / ("GothicVR " + RELEASE + " - VR runtime.lnk")
+                prepared = prepare_shortcut(stage, chooser, dst)
+                if prepared:
+                    changes.change(dst, prepared)
             changes.journal()
         except BaseException:
             changes.rollback()
             raise
     if changes.rows:
-        print("Changed %d files. Backup folder: %s" % (len(changes.rows), changes.folder), flush=True)
+        print(text("changed",len(changes.rows),changes.folder), flush=True)
     else:
-        print("All installed files match.", flush=True)
+        print(text("match"), flush=True)
     if summary:
         print(summary, flush=True)
     return changes

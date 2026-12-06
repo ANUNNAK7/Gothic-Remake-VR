@@ -32,7 +32,8 @@ def public_lua(relative_name, original_bytes):
         end = source.index('cb.on_script_reset(function()', start)
         source = source[:start] + source[end:]
     else:
-        menu = Path(__file__).with_suffix(".lua").read_text(encoding="utf-8")
+        template = "public_menu_i18n.lua" if "Core.i18n.bind(uevr)" in source else "public_menu.lua"
+        menu = Path(__file__).with_name(template).read_text(encoding="utf-8")
         source = _replace_callback(source, "pickup.settings_file=", menu.rstrip() + "\n\n")
         source = _once(source, "wheel.perf={enabled=true,", "wheel.perf={enabled=false,")
         # Only an explicit 'off' opts out of automatic activation. Numeric

@@ -12,12 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "installer"))
 from release_payload import extract_payload
 
-VERSION = "0.3.359"
+VERSION = "0.3.374"
 MOD = Path("GothicVR-" + VERSION)
 FILES = {
+    "app/GothicVRRuntime.exe": MOD / "tools/GothicVRRuntime.exe",
     "runtime/profile/plugins/GothicVRFingerInput.dll": MOD / "plugins/GothicVRFingerInput.dll",
     "runtime/profile/plugins/GothicVRCursor.dll": Path("installer/cursor/bin/GothicVRCursor.dll"),
 }
+if tuple(map(int, VERSION.split("."))) >= (0, 3, 370):
+    FILES["runtime/profile/plugins/GothicVRControllerActions.dll"] = MOD / "plugins/GothicVRControllerActions.dll"
 
 
 def restore(archive, expected_hash, scratch):
@@ -35,7 +38,7 @@ def restore(archive, expected_hash, scratch):
     pending = []
     with zipfile.ZipFile(payload) as package:
         if package.read("release.txt").decode("ascii").strip() != VERSION:
-            raise ValueError("This checkout needs the 0.3.359 player ZIP.")
+            raise ValueError(f"This checkout needs the {VERSION} player ZIP.")
         for row in json.loads(package.read("files.json")):
             name = row["file"]
             relative = FILES.get(name)

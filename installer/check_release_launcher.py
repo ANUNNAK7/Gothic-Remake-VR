@@ -15,6 +15,7 @@ base=Path(play.__file__).parent
 game=Path(json.loads((base/"installation.json").read_text("utf8"))["game"])/"G1R/Binaries/Win64/G1R-Win64-Shipping.exe"
 for already_open, external_mouse, attached in ((False,False,False),(True,False,False),(True,True,False),(True,True,True)):
     running=[already_open]; launches=[]; steam=[]; clock=[0]; mice=[]
+    frontend = base/("UEVR-GothicVR" if external_mouse else "UEVR")/"UEVRInjector.exe"
     def processes(name):
         # The selector exits during startup. The second gap exercises handover
         # while the helper is running. After 47 s the game really closes.
@@ -32,6 +33,7 @@ for already_open, external_mouse, attached in ((False,False,False),(True,False,F
         launches.append(args)
         if str(args[0]).endswith("UEVRInjector.exe"):
             assert clock[0]>=15 and not attached
+            assert options["cwd"]==frontend.parent
         p=Mock();p.poll.return_value=None
         if any(str(arg).endswith("mouse_bridge.pyc") for arg in args):
             mice.append(p)
@@ -42,12 +44,15 @@ for already_open, external_mouse, attached in ((False,False,False),(True,False,F
         assert pid==21
         if clock[0]<15: return set()
         return {"uevrbackend.dll"} if attached else {"xinput1_4.dll"}
-    with patch.object(play,"processes",processes),patch.object(play,"module_names",modules),patch.object(play.os,"startfile",start),patch.object(play.time,"sleep",wait),patch.object(play.time,"monotonic",lambda:clock[0]),patch.object(play,"mouse_running",lambda:external_mouse),patch.object(play.subprocess,"Popen",child):
+    def prepare(args,**options):
+        assert args==[str(base/"GothicVRRuntime.exe"),"--prepare",str(base/"UEVR/UEVRInjector.exe")]
+        return Mock(returncode=0,stdout=str(frontend),stderr="")
+    with patch.object(play,"processes",processes),patch.object(play,"module_names",modules),patch.object(play.os,"startfile",start),patch.object(play.time,"sleep",wait),patch.object(play.time,"monotonic",lambda:clock[0]),patch.object(play,"mouse_running",lambda:external_mouse),patch.object(play.subprocess,"Popen",child),patch.object(play.subprocess,"run",prepare):
         play.play()
     assert steam==([] if already_open else ["steam://rungameid/1297900"])
     assert len(mice)==(0 if external_mouse else 2)
     assert len(launches)==(1 if attached else 2)+len(mice)
-    if not attached: assert launches[0]==[str(base/"UEVR/UEVRInjector.exe"),"--attach=G1R-Win64-Shipping.exe"]
+    if not attached: assert launches[0]==[str(frontend),"--attach=G1R-Win64-Shipping.exe"]
     if mice:
         mice[-1].terminate.assert_called_once()
     for args in launches[(0 if attached else 1):]:

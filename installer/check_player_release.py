@@ -12,14 +12,14 @@ import sys
 import tempfile
 import zipfile
 
-from build_player_release import ARCHIVE, CSC, DONOR, DONOR_HASH, GUIDES, HERE, MOD, OUT, PLAYER_FILES, VERSION
+from build_player_release import ARCHIVE, CSC, DONOR, GUIDES, HERE, MOD, OUT, VERSION, asset_tools, player_files
 from check_release_launcher import check_launcher
 from lupa.lua54 import LuaRuntime
 from public_menu import public_lua
 
 
 def audit_payload(pkg, manifest):
-    media = {".gpart",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
+    media = {".gpart",".gjaw",".gcollar",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
     blocked = {v for group in manifest["groups"].values() for v in group.values()}
     blocked.update(manifest["uevr"].values())
     from external_resources import UEVR_HASH
@@ -50,13 +50,18 @@ def check(original, folder, donor=DONOR, uevr=None, assets=None, guides=None):
     dist, pkg = folder / "downloads", folder / "setup-data"
     dist.mkdir()
     with zipfile.ZipFile(OUT/ARCHIVE) as release:
-        assert set(release.namelist())==PLAYER_FILES and release.testzip() is None
+        assert set(release.namelist())==player_files() and release.testzip() is None
+        for name,path in asset_tools().items():
+            assert release.read(name)==path.read_bytes(), name
+            assert path.suffix in (".ps1",".cmd",".py",".json",".md") or path.name=="COPYING", name
         release.extractall(dist)
     # Execute the shipping Unpack method, without showing the GUI or loading a game.
     src = folder / "ExtractTest.cs"
     src.write_text("""
 using System;
+using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Windows.Forms;
@@ -70,13 +75,26 @@ class ExtractTest {
         if(args.Length==3) {
             if(asm.GetName().Version.ToString(3)!=args[2]) return 2;
             using(var form=(Form)Activator.CreateInstance(t)) {
-                bool install=false,browse=false;
-                foreach(Control c in form.Controls) {
-                    if(c is CheckBox) return 3;
-                    if(c is Button && c.Text=="Install") install=true;
-                    if(c is Button && c.Text.StartsWith("Browse")) browse=true;
+                var picker = form.Controls.OfType<ComboBox>().Single();
+                if(picker.Items.Count!=5 || form.Controls.OfType<CheckBox>().Any()) return 3;
+                var installs = new[]{"Install","Установить","Installieren","Zainstaluj","Instalar"};
+                var browses = new[]{"Browse…","Обзор…","Durchsuchen…","Przeglądaj…","Examinar…"};
+                var plays = new[]{"Play in VR","Играть в VR","In VR spielen","Graj w VR","Jugar en RV"};
+                for(int i=0;i<5;i++){
+                    picker.SelectedIndex=i;
+                    if(form.Controls.OfType<Button>().Count(b=>b.Text==browses[i])!=2) return 4;
+                    if(form.AcceptButton!=form.Controls.OfType<Button>().Single(b=>b.Text==installs[i])) return 5;
+                    foreach(Control c in form.Controls){
+                        if(!form.ClientRectangle.Contains(c.Bounds)) return 6;
+                        if(c is Label && TextRenderer.MeasureText(c.Text,c.Font,new Size(c.Width,0),
+                                   TextFormatFlags.WordBreak).Height>c.Height) return 7;
+                    }
                 }
-                if(!install || !browse || form.Text!="Gothic Remake VR Setup") return 4;
+                t.GetField("installed",flags).SetValue(form,true);
+                for(int i=0;i<5;i++){
+                    picker.SelectedIndex=i;
+                    if(((Button)form.AcceptButton).Text!=plays[i]) return 8;
+                }
             }
         }
         t.GetField("scratch",flags).SetValue(obj,args[0]);
@@ -86,10 +104,10 @@ class ExtractTest {
 }
 """, encoding="utf-8")
     exe = dist / "ExtractTest.exe"
-    subprocess.run([str(CSC),"/nologo","/reference:System.Windows.Forms.dll","/out:"+str(exe),str(src)],check=True)
+    subprocess.run([str(CSC),"/nologo","/codepage:65001","/reference:System.Windows.Forms.dll","/reference:System.Drawing.dll","/out:"+str(exe),str(src)],check=True)
     subprocess.run([str(exe),str(pkg),str(dist/"Setup.exe"),VERSION],check=True)
     assert not (pkg/"compact.json").exists()
-    media = {".gpart",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
+    media = {".gpart",".gjaw",".gcollar",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
     assert not any(p.suffix.lower() in media for p in pkg.rglob("*"))
     assert not (pkg/"app/UEVR").exists() and not (pkg/"runtime/game/G1R/Content").exists()
     assert not list(pkg.rglob("UEVRBackend.dll")) and not list(pkg.rglob("UEVRInjector.exe"))
@@ -136,13 +154,15 @@ options = {"downloads":Path(sys.argv[3]), "resources":Path(sys.argv[4]) if sys.a
 changed=s.install(r,desktop=True,**options)
 assert bool(changed.rows)==(sys.argv[2]=='first')
 """
-    def install(phase, package=pkg, paths=roots, source=None, expect=True):
+    def install(phase, package=pkg, paths=roots, source=None, expect=True, language="en"):
         args=json.dumps({k:str(v) for k,v in paths.items()},ensure_ascii=False)
         p=subprocess.run([str(package/"python/python.exe"),"-B","-c",program,args,phase,str(dist),str(source or "")],
-                         env=env,cwd=package,check=expect is True,capture_output=expect is not True)
+                         env=dict(env,GOTHICVR_UI_LANGUAGE=language),cwd=package,check=expect is True,capture_output=expect is not True)
         if expect is not True: assert p.returncode and expect in p.stderr.decode("utf-8","replace"), p.stderr
     (dist/"uevr.zip").write_bytes(b"unexpected archive")
-    install("first",expect="not the verified UEVR")
+    for language, explanation in (("en","not the verified UEVR"),("ru","Для установки нужен проверенный архив"),
+                                  ("de","entspricht nicht"),("pl","nie odpowiada"),("es","no coincide")):
+        install("first",expect=explanation,language=language)
     assert not (roots["app"]/"installation.json").exists() and not (roots["saved"]/"Mods.ini").exists()
     (dist/"uevr.zip").unlink()
     if uevr: shutil.copyfile(uevr,dist/"uevr.zip")
@@ -166,7 +186,8 @@ assert bool(changed.rows)==(sys.argv[2]=='first')
     lua = LuaRuntime(encoding=None)
     bytecode = lua.eval(b"function(s,n) return string.dump(assert(load(s,n,'t')),true) end")
     for installed in scripts:
-        source = (HERE/"cursor" if installed.name=="gothic_cursor_recovery.lua" else MOD/"scripts")/installed.name
+        source = MOD/"scripts"/installed.name
+        if not source.exists() and installed.name=="gothic_cursor_recovery.lua": source=HERE/"cursor"/installed.name
         assert installed.read_bytes() == bytecode(public_lua(source.name,source.read_bytes()), source.name.encode()), installed.name
     assert (roots["profile"]/"tools/menu-mouse/runtime.version").read_text()==VERSION
     assert not list((game/"G1R/Content/Paks/~mods").glob("zzz_GothicVRWind_P.*"))
@@ -176,6 +197,8 @@ assert bool(changed.rows)==(sys.argv[2]=='first')
         if name.endswith(".pdb"): continue
         assert hashlib.sha256((roots["app"]/"UEVR"/name).read_bytes()).hexdigest()==manifest["uevr"][name]
     assert (roots["profile"]/"plugins/GothicVRFingerInput.dll").read_bytes() == (MOD/"plugins/GothicVRFingerInput.dll").read_bytes()
+    for path in ("plugins/GothicVRControllerActions.dll","openxr_layers/GothicVRControllerActions.json"):
+        assert (roots["profile"]/path).read_bytes() == (MOD/path).read_bytes()
     assert (roots["app"]/"docs/licenses/OpenVR.txt").read_bytes() == (MOD/"native/FingerInput/LICENSE-OpenVR.txt").read_bytes()
     for name in ("COPYING", "THIRD_PARTY.md"):
         assert (roots["app"]/"docs"/name).read_bytes() == (HERE/"github"/name).read_bytes()
@@ -187,6 +210,8 @@ assert bool(changed.rows)==(sys.argv[2]=='first')
     assert "Microsoft.WindowsDesktop.App 6.0.36" in runtimes and "Microsoft.NETCore.App 6.0.36" in runtimes
     for k in ("desktop","programs"):
         assert (roots[k]/("GothicVR "+VERSION+".lnk")).is_file()
+    if (roots["app"]/"GothicVRRuntime.exe").is_file():
+        assert (roots["programs"]/("GothicVR "+VERSION+" - VR runtime.lnk")).is_file()
     for name in GUIDES:
         assert (roots["app"]/"docs"/name).read_bytes()==(OUT/name).read_bytes()==(guides/name).read_bytes()==(dist/name).read_bytes()
         assert VERSION in (dist/name).read_text("utf-8").splitlines()[0]
@@ -238,25 +263,26 @@ class LauncherCheck {
                     assert hashlib.sha256((game/"G1R/Content"/group/name).read_bytes()).hexdigest()==digest
         install("repeat")
     # Upgrade an actual previous public install and protect the player's preferences.
-    with donor.open("rb") as stream:
-        old_version = "0.3.330" if hashlib.file_digest(stream,"sha256").hexdigest()==DONOR_HASH else VERSION
     old_dist=folder/"old-dist"
     previous=folder/"previous-setup"
     with zipfile.ZipFile(donor) as z:
         z.extract("Setup.exe",old_dist)
+    from release_payload import extract_payload
+    decoded = folder/"release-to-verify.zip"
+    extract_payload(old_dist/"Setup.exe", decoded)
+    from build_player_release import VENDOR_MANIFEST_HASH, digest, vendor_row
+    with zipfile.ZipFile(decoded) as original_setup:
+        trusted = {r["file"]:r for r in json.loads(original_setup.read("files.json")) if vendor_row(r["file"])}
+        assert digest(json.dumps(trusted,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()) == VENDOR_MANIFEST_HASH
+        old_version = original_setup.read("release.txt").decode("ascii")
+        assert old_version in ("0.3.330", "0.3.359", VERSION)
     if old_version == VERSION:
-        # A self-donor rebuild needs only the matching published player release.
-        from release_payload import extract_payload
-        decoded = folder/"release-to-verify.zip"
-        extract_payload(old_dist/"Setup.exe", decoded)
-        from build_player_release import VENDOR_MANIFEST_HASH, digest, vendor_row
-        with zipfile.ZipFile(decoded) as original_setup:
-            trusted = {r["file"]:r for r in json.loads(original_setup.read("files.json")) if vendor_row(r["file"])}
-            assert digest(json.dumps(trusted,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()) == VENDOR_MANIFEST_HASH
-            assert original_setup.read("release.txt").decode("ascii")==VERSION
-        # The clean package being tested is already extracted and audited above.
         previous=pkg
     else:
+        old_hash={"0.3.330":"570f70d86e00df0d35cf36e1bcdf3e941e15d270cc3fa8576706cb41ae7ead4a",
+                  "0.3.359":"96c5234b2f40a3e2ed5b0ef4a7ecaa6eb430553bfa352c658562adb512c9bb01"}
+        with donor.open("rb") as stream:
+            assert hashlib.file_digest(stream,"sha256").hexdigest()==old_hash[old_version], "Unverified previous setup"
         subprocess.run([str(exe),str(previous),str(old_dist/"Setup.exe")],check=True)
     upgraded={k:folder/"upgrade"/k for k in roots}
     for path in upgraded.values():
@@ -285,7 +311,9 @@ class LauncherCheck {
     save=upgraded["saved"]/"SaveGames/PlayerSlot.sav"
     save.parent.mkdir(parents=True,exist_ok=True)
     save.write_bytes(b"existing player save")
-    protected={f:f.read_bytes() for f in (calibration,scale,custom,camera,mods,save)}
+    runtime_choice=profile/"data/gothic_vr_runtime.txt"
+    runtime_choice.write_text("openxr",encoding="ascii")
+    protected={f:f.read_bytes() for f in (calibration,scale,custom,camera,mods,save,runtime_choice)}
     cfg=profile/"config.txt"
     before=cfg.read_bytes()+b"\r\n; local preference\r\n"
     cfg.write_bytes(before)
@@ -297,7 +325,7 @@ class LauncherCheck {
     assert (upgraded["app"]/"GothicVR.exe").read_bytes()==launcher.read_bytes()
     assert (profile/"plugins/GothicVRFingerInput.dll").read_bytes()==(MOD/"plugins/GothicVRFingerInput.dll").read_bytes()
     install("repeat",pkg,upgraded)
-    print(f"PASS: thin shipping EXE, official UEVR integrity, clean install with four tracks from the game, customized {old_version} upgrade and repeat installs, {len(scripts)} compiled Lua modules, corrupt asset rejection, optional local import tested={bool(assets)}, silent Setup, both launchers, XInput readiness, both languages and preserved calibration, bindings and scale.")
+    print(f"PASS: thin shipping EXE, official UEVR integrity, clean install with four tracks from the game, customized {old_version} upgrade and repeat installs, {len(scripts)} compiled Lua modules, corrupt asset rejection, optional local import tested={bool(assets)}, silent Setup, both runtimes, XInput readiness, five languages and preserved calibration, bindings and scale.")
 
 
 if __name__=="__main__":

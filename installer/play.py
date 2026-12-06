@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from win_game import module_names, processes
+from player_text import text
 
 
 def game_is_running(game):
@@ -20,9 +21,9 @@ def game_instances(game):
         if path and path.resolve() == game:
             matches.append(pid)
         elif not path or path.resolve() != bootstrap:
-            raise RuntimeError("Close the other Gothic session before starting VR.")
+            raise RuntimeError(text("session"))
     if len(matches) > 1:
-        raise RuntimeError("More than one Gothic game is running. Close the extra session.")
+        raise RuntimeError(text("duplicate"))
     return matches
 
 
@@ -36,7 +37,7 @@ def wait_for_input(game, timeout):
             if "xinput1_4.dll" in names and pid in game_instances(game):
                 return False
         time.sleep(1)
-    raise RuntimeError("Gothic did not finish loading XInput. Check the game window and retry.")
+    raise RuntimeError(text("xinput"))
 
 
 def mouse_running():
@@ -54,10 +55,11 @@ def mouse_running():
 def play():
     base = Path(__file__).resolve().parent
     cfg = json.loads((base / "installation.json").read_text(encoding="utf-8"))
+    os.environ.setdefault("GOTHICVR_UI_LANGUAGE", cfg.get("language", "en"))
     game = (Path(cfg["game"]) / "G1R/Binaries/Win64/G1R-Win64-Shipping.exe").resolve()
     injector = base / "UEVR/UEVRInjector.exe"
     if not game.is_file() or not injector.is_file():
-        raise RuntimeError("The game or UEVR folder has moved. Run Setup.exe again.")
+        raise RuntimeError(text("moved"))
     api = ctypes.WinDLL("kernel32", use_last_error=True)
     api.CreateMutexW.restype = ctypes.c_void_p
     handle = api.CreateMutexW(None, False, "Local\\GothicVRLauncher")
@@ -77,6 +79,12 @@ def play():
             dotnet = base / "dotnet"
             if (dotnet / "dotnet.exe").is_file():
                 env.update(DOTNET_ROOT=str(dotnet), DOTNET_ROOT_X64=str(dotnet), DOTNET_MULTILEVEL_LOOKUP="0")
+            resolved = subprocess.run([str(base / "GothicVRRuntime.exe"), "--prepare", str(injector)],
+                                      capture_output=True, encoding="utf-8", errors="replace",
+                                      creationflags=subprocess.CREATE_NO_WINDOW)
+            if resolved.returncode:
+                raise RuntimeError(resolved.stderr.strip() or text("runtime_fail"))
+            injector = Path(resolved.stdout.strip())
             frontend = subprocess.Popen([str(injector), "--attach=" + game.name], cwd=injector.parent, env=env)
             children.append(frontend)
         python = base / "python/pythonw.exe"

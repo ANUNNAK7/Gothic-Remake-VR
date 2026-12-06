@@ -22,7 +22,7 @@ class Launcher {
         string setup = Path.Combine(here, "Setup.exe");
         if (File.Exists(setup))
             return new ProcessStartInfo(setup) {WorkingDirectory=here, UseShellExecute=false};
-        throw new FileNotFoundException("Run Setup.exe from the extracted GothicVR archive first.");
+        throw new FileNotFoundException(PlayerLanguage.Get(PlayerLanguage.Default(),"launcher"));
     }
 
     [STAThread] static void Main() {

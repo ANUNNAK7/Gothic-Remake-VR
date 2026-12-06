@@ -1,6 +1,8 @@
-# Gothic Remake VR 0.3.359 • Quest controls
+# Gothic Remake VR 0.3.374 • Quest controls
 
-[Русская версия](Controls.ru.md) · [Installation and troubleshooting](README.md)
+[English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md)
+
+[Installation](Install.md) · [Player guide](README.md)
 
 **Trigger** means the front button under your index finger. **Grip** means the side button under your middle finger. **Click the right stick** means press it straight in. A and B are on the right controller, X and Y on the left.
 
@@ -24,7 +26,7 @@ On Quest Touch Plus, rest your right index finger on the trigger, then squeeze s
 - **Paper map.** With your left hand free, grip the **centre of the wheel**. The map stays in your left hand and shows your position and heading. The sheet and its labels depend on the map you own. Touch the paper with your right index finger and squeeze the **right grip** to add a pin. Place pins with the pencil stowed. With the right hand free, press the **right trigger** or **click the right stick** to take out the pencil. Touch one of the six swatches on the right edge with the tip, then draw on the paper. Choose red, blue, green, white, black or yellow. Lift it to end a stroke. Turn the pencil around and rub the opposite end over a line to erase it. Press the same control to stow the pencil, or squeeze the **left grip** to fold the map. Each map keeps its own strokes in the Gothic save, including quicksaves and autosaves made while the map is open. Loading a save restores its drawing. Older saves that predate this feature open with clean paper.
 - **Torch.** Grip its highlighted slot in the B wheel, then carry it while using **A** with other nearby objects. Release your grip away from your chest and shoulders to drop or throw it. It keeps burning on dry ground and goes out in water or mud. To throw another, reopen the wheel and grip the torch slot again while you have torches left.
 - **Eat, drink or smoke.** Hold a suitable item from the world or the wheel and bring it to your mouth. Keep it there briefly for the action to start. The right trigger can also use an eligible consumable taken into the right hand from the wheel. When a cigarette finishes, another can appear if you have one left in the slot.
-- **Play the lute.** Pick it up, or click the lute in your inventory to open the slot editor. Release the right trigger and click an empty item slot. Select the lute from that slot in the B wheel. Keep your left hand free to hold the neck. Sweep your right hand across the strings. Nearby listeners can turn, clap or cheer. The background music fades while you play.
+- **Play the lute.** Pick it up, or click the lute in your inventory to open the slot editor. Release the right trigger and click the destination item slot. Select the lute from that slot in the B wheel. Keep your left hand free to hold the neck. Sweep your right hand across the strings. Nearby listeners can turn, clap or cheer. The background music fades while you play.
 
 ## Combat
 
@@ -48,9 +50,9 @@ On Quest Touch Plus, rest your right index finger on the trigger, then squeeze s
 
 | Screen | Controls |
 | --- | --- |
-| Inventory and quick slots | Open with **X**. Point with the **right hand** and click with the **right trigger**. Point at the item list and move the **right stick** up/down to scroll. To assign an item, click it, release the trigger, then point to the destination slot and click again. If the slot bar is closed, point at the item and hold the **left trigger** to open it. **X** goes back or closes the inventory. The journal, map and character tabs also support pointing. On the full-size map, **B** places a marker and **X** goes back. |
+| Inventory and quick slots | Open with **X**. Point with the **right hand** and click with the **right trigger**. In your own bag, point at the item: **A** uses it, **B** drops one allowed item. Quest items keep their drop restrictions. In a slot or quantity dialog the dialog takes priority. Point at the item list and move the **right stick** up/down to scroll. To assign an item, click it, release the trigger, then point to the destination slot and click again. If the slot bar is closed, point at the item and hold the **left trigger** to open it. **X** goes back or closes the inventory. The journal, map and character tabs also support pointing. On the full-size map, **B** places a marker and **X** goes back. |
 | Conversation or training | **Right stick** up/down selects a reply, **A** confirms. Press the **left trigger** for the hero’s optional voiced “I understand” line. You can use grips and the **B** wheel for ordinary items during conversation or while seated outside a station menu. |
-| Looting and trading | Use the **right stick** to navigate and **A** to take or confirm. Release and press **A** again if a quantity prompt opens. **X** goes back. **B** also backs out of looting. These screens use controller navigation. |
+| Looting and trading | Use the **right stick** to navigate and **A** to take or confirm. Release and press **A** again if a quantity prompt opens. **X** goes back. **B** also backs out of looting. In trading you can also point at an item and select with the right trigger. Looting keeps stick navigation. |
 | Pause, save/load and death | Use the **right stick** and **A**. In the save list, move the stick up/down to select a row. Use left/right where a screen offers horizontal choices. Press **X** for Back where offered. On the death screen, highlight the desired option and press **A**. |
 | Waiting, sleeping and lockpicking | On a bench or chair, press **B** to take out your map, lute or a consumable. Press **A** to stand up. To use food, drink or a smoke while staying seated, bring it to your mouth, or press the **right trigger** with a suitable consumable taken from the wheel in your right hand. **Y** opens Wait. Use the **right stick** to change the time and **A** to confirm. In the lockpicking puzzle use the right stick left/right to move across the lock and up/down to move a pin. |
 
@@ -76,3 +78,9 @@ Leave any inventory or station screen, press **Y** to pause and **click the righ
 - **Recenter view** sets forward while the headset is active. **Reset calibration** restores the shipped eye, hand and weapon offsets and torso turn threshold, then recentres an active headset. Highlight either action and press **A**.
 
 If the inventory cursor stops, click **Restart menu cursor** with the desktop mouse. Wait for **Cursor ready**, close the overlay with **Insert**, click the Gothic window, then open **X** and try the right trigger again. To reload the VR scripts, choose **LuaLoader → Main → Reset scripts**, then check **Enable GothicVR** in **Script UI**.
+
+### Ownership, portable stations and full slots
+
+A red name marks someone else’s property. A does not take it. A physical grip can count as theft immediately if witnessed, even before you stow it. At a free water pipe or bedroll, tap A to use it; hold A for about 0.65 seconds when the pickup prompt appears to pack it. Assign it to an item slot and grip that slot in the B wheel to place it on clear ground in front of you. You can replace an occupied item slot even with all eight full. The displaced stack returns to the bag; the other seven assignments stay in place.
+
+Bow and crossbow training affects draw speed. Your fingers follow the string or bolt until release. A pronounced sideways pull cancels the draw. OpenXR supports analog trigger travel; OpenVR uses SteamVR controller input.

@@ -1,6 +1,6 @@
 param([string]$Zig = 'zig')
 $ErrorActionPreference = 'Stop'
-$sdk = Join-Path $PSScriptRoot '../../GothicVR-0.3.359/native/FingerInput'
+$sdk = Join-Path $PSScriptRoot '../../GothicVR-0.3.374/native/FingerInput'
 $bin = Join-Path $PSScriptRoot 'bin'
 [void](New-Item -ItemType Directory -Force -Path $bin)
 & $Zig cc -target x86_64-windows-gnu -std=c11 -Os -s -shared (Join-Path $PSScriptRoot 'cursor_plugin.c') -I $sdk -o (Join-Path $bin 'GothicVRCursor.dll')

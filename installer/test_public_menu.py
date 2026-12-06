@@ -24,13 +24,14 @@ GAME = transformed("gothic_vr.lua")
 OPTIMIZER = transformed("gothic_vr_performance.lua")
 CONFIG = between(GAME, "local cfg = {", "local state = ").replace("local cfg", "cfg", 1)
 CONTROLS = (
-    between(GAME, "local working_vr_flags=", "-- Optional independent optimizer")
+    between(GAME, "local font=nil", "local last_error=nil")
+    + between(GAME, "local working_vr_flags=", "-- Optional independent optimizer")
     + between(GAME, "local function set_working_vr(value)", "cb.on_script_reset(function()")
 )
 
 
 
-def start(profile="nil", with_font=False):
+def start(profile="nil", with_font=False, language="en"):
     lua = LuaRuntime()
     lua.execute(CONFIG)
     lua.execute("stored=" + profile)
@@ -53,12 +54,17 @@ def start(profile="nil", with_font=False):
         vr={recenter_view=function() centers=centers+1 end}
         vr_enabled=function() return cfg.enabled end; requested=false
     """)
-    for module in ("gothic_vr_settings", "gothic_pause_vr"):
+    for module in ("gothic_ui_strings","gothic_overlay_strings","gothic_i18n","gothic_vr_settings", "gothic_pause_vr"):
         lua.globals().module_name=module
         lua.globals().module_text=transformed(module+'.lua')
         lua.execute("package.preload[module_name]=assert(load(module_text))")
+    lua.globals().game_language = language
     lua.execute("""
         menu_pointer={};uevr={api={}};stable_body={};wheel.perf.enabled=false
+        Core={i18n=require('gothic_i18n')}
+        uevr.api.find_uobject=function()return {get_class_default_object=function()
+            return {GetCurrentLanguage=function()return game_language end} end} end
+        Core.i18n.refresh(uevr.api,0)
         imgui.text=function() end
         _G.GothicVR_graphics_profiles={get=function() return requested and 2 or 1 end,
             select=function(id)requested=id>1 end}
@@ -118,7 +124,7 @@ class PublicMenu(unittest.TestCase):
         """)
 
     def test_font_and_unrecognized_settings_version(self):
-        lua = start("{version=3,enabled=true}", with_font=True)
+        lua = start("{version=3,enabled=true}", with_font=True, language="ru")
         lua.execute("""
             draw_ui()
             assert(not cfg.enabled and seen['Включить GothicVR'] and not seen['Enable GothicVR'] and pushes==0)
