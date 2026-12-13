@@ -1,9 +1,62 @@
-## Ajustes de RV, pintura e interacción
+## Cambios desde la versión 0.3.374
 
-Esta versión sucede a la **0.3.374**. Extrae todo el ZIP y vuelve a ejecutar **AssetTools/Prepare-PlayerAssets.cmd** con tu instalación de Steam Build106. Selecciona la nueva carpeta en **Setup.exe**. Haz una copia de las partidas antes de actualizar.
+Llévate el caballete del puente del Campamento Viejo, pinta un paisaje y guárdalo en un pergamino. Ahora puedes abrir libros con las manos, montar tu propia hoguera con sartén y ajustar el alcance de los brazos antes de cargar la partida.
 
-Pulsa **R3** en el menú principal o en pausa y elige jugar de pie o sentado. Inicia la calibración automática con **A**, mira al frente y extiende los brazos a la altura de los hombros durante un segundo. Se guardará una estimación de la longitud de cada brazo. Pulsa **X** para cancelar antes de terminar. Cada modo tiene su propio ajuste de altura. Si juegas sentado, mueve la palanca derecha hacia abajo para agacharte y alcanzar el suelo. Repite el gesto para levantarte. El menú incluye métricas y perfiles gráficos.
+### Pintura, mapas y libros
 
-En el caballete, usa el gatillo derecho para alternar entre tres grosores de pincel y una esponja. Un extremo mezcla la pintura y el otro la borra. La paleta de madera conserva las casillas de color. Los libros reaccionan al tacto y los dibujos individuales se abren en una hoja. Mantén **A** junto a un taburete pequeño libre, asígnale una casilla y colócalo desde la rueda **B**. Los taburetes reservados permanecen en su sitio.
+- **Caballetes.** Hay dos de madera y uno de bambú junto a los guardias del puente. Deja las manos libres y pulsa **A** ante el lienzo. El héroe guarda el arma automáticamente. Pulsa **A** otra vez para dejar el cuadro expuesto. Mantén **A** para recoger el caballete y llevarte la pintura en un pergamino aparte. Al colocarlo de nuevo, conserva su aspecto y tiene un lienzo limpio.
+- **Pinceles y esponja.** El gatillo derecho alterna entre el pincel mediano, el ancho, el fino y la esponja. El pincel ancho tiene un mechón más voluminoso. La presión cambia el grosor del trazo y el consumo de pintura. Las cerdas recogen el color fresco del lienzo. Sujeta la esponja con toda la mano. El extremo dorado extiende y mezcla la pintura, el turquesa la borra hasta dejar el lienzo limpio.
+- **Paleta.** Toca uno de los 18 pigmentos de la paleta de madera y después la zona de mezcla. Añade más pigmento para cambiar las proporciones. Guarda tus mezclas en cinco espacios o limpia la zona. Los cuadros se guardan con la partida. Se ha eliminado el límite de 8192 segmentos y las obras grandes se cargan por etapas.
+- **Lectura.** El libro descansa sobre la palma por el borde inferior. La palma y los dedos de la mano libre se apoyan en la cubierta y las páginas. Los libros tienen sus encuadernaciones originales, cantos visibles y textos e ilustraciones más nítidos. Los mapas, recetas y notas se sujetan entre el pulgar y el índice. Los dibujos individuales se abren en hojas sueltas. Se conservan las anotaciones anteriores.
+- Elige uno de los 12 mapas del inventario para abrirlo en la mano izquierda libre. El centro de la rueda **B** sigue mostrando el mapa de la Colonia. Se han asignado cubiertas del juego a 44 libros. Usa el agarre izquierdo para guardar el documento. Las notas se conservan en su página. El primer trazo separa un pergamino en blanco de la pila. En los cuadros, la tinta se guarda aparte de la pintura.
+- **Pasar páginas y escribir.** Abre un documento con **A** en el inventario. Mantén el agarre derecho en el borde exterior de la cubierta o la página y mueve la mano hacia el lomo. Desde la derecha avanzas y desde la izquierda retrocedes. Suelta el agarre entre movimientos. El gatillo derecho saca o guarda la pluma. Elige un color en el margen, varía la presión al escribir y borra con el otro extremo. Guarda la pluma antes de pasar página.
 
-El menú de cocina muestra ingredientes, cantidades y progreso. Conservas el control de las manos junto a la sartén y el caldero. Se han mejorado el combate cuerpo a cuerpo, las caras y los dientes y se han reducido los cálculos repetidos de colisiones. El lanzador permite comprobar actualizaciones y abrir GitHub o Discord.
+### Vida en la Colonia
+
+- **Equipo de campamento.** Además de la pipa de agua y el saco de dormir, puedes llevar una sartén, un caballete y cuatro tipos de taburete pequeño. Pulsa **A** para usarlos. Cuando aparezca la opción de recogerlos, mantén **A** unos 0,65 segundos. Asigna el objeto a un acceso rápido y agarra su casilla en la rueda **B** con terreno llano y despejado delante. La sartén incluye una hoguera. Las sillas, los bancos y los objetos ocupados o reservados para un personaje se quedan en su sitio.
+- **Cocina.** El héroe se agacha junto a la sartén. La cámara sigue la cabeza al colocarse y se balancea menos al cocinar. Mueve la sartén con la derecha. En el caldero remueve con la izquierda y usa también la derecha para sujetar el cucharón. El panel al estilo de Gothic muestra ingredientes, cantidades y progreso. El aviso del caballete es más pequeño y tenue.
+- **Laúd.** Las cinco piezas del juego incluyen el tema de la casa del Señor del Arroz. Sujeta el mástil con la izquierda y pasa la derecha por las cuerdas. Los dedos se mueven por los trastes al tocar. Se omiten las grabaciones dañadas. Vista Point y Herr Mannelig salen del repertorio.
+- **Objetos y personajes.** Los lanzamientos hacia delante llegan más lejos. Un personaje desocupado puede ver y recoger el mineral que lances. Es más fácil agarrar a un personaje caído por el torso o cerca del cinturón. Levantarlo sigue dependiendo de la fuerza. En el inventario, **A** y **B** actúan sobre el objeto señalado al pulsar, aunque se actualice la lista. La rueda de equipo original ya no aparece al preparar un golpe.
+
+### Combate y cuerpo del héroe
+
+- Los rivales ven cómo preparas el golpe e intentan interceptarlo. Los más diestros reaccionan antes. Importan la postura y la posición de la hoja. Una guardia alta puede dejar las piernas y la espalda al descubierto.
+- El choque de hojas produce un sonido metálico más claro, chispas, rebote y vibración. Se ha ajustado el deslizamiento. En una estocada, la resistencia aumenta con la profundidad y la hoja sigue la mano más deprisa al retirarla.
+- Mejora el apoyo de la segunda mano en armas a dos manos y se reduce la torsión del hombro al disparar el arco. Al lanzar hechizos, las manos hacen el gesto y las piernas siguen bajo tu control.
+- Las cabezas separadas de 251 modelos humanos tienen caras, ojos y bocas más detallados. Los dientes ya no se estiran entre las mandíbulas. Tocar la mandíbula con la mano libre la mueve y genera una vibración breve. Las salpicaduras de sangre dejan manchas y charcos en el suelo que se desvanecen poco a poco.
+
+### Ajustes de RV, gráficos y rendimiento
+
+- El menú principal y el de pausa permiten jugar de pie o sentado, guardar alturas distintas, calibrar los brazos automáticamente, ajustar la altura al agacharse, centrar la vista, cambiar el ángulo de giro del torso y mostrar métricas. El lanzador busca actualizaciones y abre GitHub y Discord.
+- **Optimizer** conserva la escala de renderizado y mejora el filtrado de texturas y la nitidez. Si has activado el desbloqueo en UEVR, puede quitar el límite predeterminado de 120 FPS. Para usar un 58 % o un 50 % fijo, activa DLSS en Gothic. Bajar la escala reduce la nitidez. **VD / OFXR · 45 FPS** adapta la escala a la carga. Elige los ajustes del juego para volver a los valores originales.
+- Se reducen los cálculos repetidos de contacto con manos y personajes, las búsquedas de objetos y la escritura de registros. Los efectos de combate se preparan por etapas fuera de la lucha. Se agiliza el primer uso de efectos de hierba, sonidos del arco, menús y equipo.
+- Se ha revisado la gestión de los sonidos tras el disparo, la recogida de flechas sueltas o clavadas, las caídas mortales y la pérdida de seguimiento. Durante el vuelo de teletransporte se aplica un máximo temporal de 30 FPS para reducir el riesgo de cierre inesperado. Al terminar se recupera el límite anterior.
+
+## Instalación y actualización
+
+1. Necesitas Gothic 1 Remake de Steam para Windows x64, **Build106_CL176207**. Ábrelo una vez y ciérralo. Haz una copia de tus partidas antes de actualizar. Usa una partida aparte para los cuadros y objetos portátiles nuevos.
+2. Extrae todo **GothicVR-0.3.4-Setup-Win64.zip** en una carpeta con permiso de escritura. Para añadir las nuevas caras, partes separables, sonidos de manos y corrección del viento, vuelve a ejecutar **AssetTools/Prepare-PlayerAssets.cmd**. Elige la carpeta del juego que contiene **G1R**. Anota la carpeta de salida. Puedes añadir estos recursos más tarde.
+3. Abre **Setup.exe**, elige el idioma, la carpeta del juego y la de recursos preparados. Pulsa **Instalar**. El instalador descarga y verifica UEVR y extrae cinco piezas de laúd de tu juego. Conserva la calibración y las asignaciones de los mandos.
+4. Conecta el visor y ambos mandos. En **Modo de RV…** elige **OpenXR** con el entorno activo u **OpenVR** con SteamVR en marcha. Guarda la selección y pulsa **Jugar en RV**. Si aparece una lista de mods, activa **GothicVRBridge**. Después usa **GothicVR.exe** o el acceso directo.
+
+## Primeros pasos en RV
+
+**Menús.** Pulsa la palanca derecha **R3** en el menú principal. Dentro del juego, abre antes la pausa con **Y**. En **Ajustes de RV**, mueve cualquiera de las palancas arriba o abajo para elegir una fila y a los lados para cambiar el valor. **A** aplica la acción, **X** vuelve atrás. El menú usa el idioma del texto de Gothic.
+
+Activa **Métricas de rendimiento** para ver los FPS del juego y el tiempo de fotograma p95. Los datos de GPU y SteamVR requieren una fuente activa. Un guion indica que faltan datos. Al restablecer la calibración se conservan el perfil gráfico y la opción de métricas.
+
+**Calibración.** Elige **De pie** o **Sentado**, selecciona **Autocalibrar brazos** y pulsa **A**. Mira al frente, extiende los brazos a los lados a la altura de los hombros y mantén la postura un segundo. El juego centra la vista y guarda la longitud de cada brazo. **X** cancela. Puedes afinar en pasos de 0,5 cm. Al jugar sentado, inclina la palanca derecha hacia abajo para alcanzar el suelo y repite para levantarte. La altura de los ojos al agacharse va de 45 a 100 cm.
+
+| Acción | Controles de Quest |
+| --- | --- |
+| Moverse y saltar | Palanca izquierda para caminar, hasta el fondo para correr. Mueve la derecha a los lados para girar, arriba para saltar y abajo para agacharte. |
+| Recoger y guardar | Mira el objetivo y pulsa **A**. Para cogerlo con la mano, mantén el botón lateral bajo el dedo corazón. Suelta en el pecho o sobre el hombro para guardar, o en movimiento para lanzar. El nombre rojo advierte de robo. |
+| Inventario y accesos rápidos | **X** abre la mochila. Apunta con la derecha y pulsa el gatillo derecho. **A** usa, **B** suelta una unidad si está permitido. Para asignarla, suelta el gatillo y pulsa sobre la casilla. Si falta la barra, mantén el gatillo izquierdo sobre el objeto. **X** cierra. |
+| Rueda y mapa | Pulsa **B** y agarra la casilla resaltada con cualquier mano. Con la izquierda libre, agarra el centro para sacar el mapa. El gatillo derecho saca o guarda el lápiz. Guárdalo y usa el agarre derecho sobre el papel para marcar. El izquierdo pliega el mapa. |
+| Diálogos, comercio y partidas | La palanca derecha selecciona, **A** confirma y **X** vuelve donde esté disponible. También puedes comerciar con el puntero derecho. Guarda y carga desde **Y**. |
+| Cocina y alquimia | Pulsa **A** en la estación. Palanca derecha arriba o abajo para la receta y a los lados para la cantidad. Mantén **A** medio segundo por tanda y suelta. **X** sale. |
+| Combate y magia | Saca el arma con la rueda **B** e intercepta el golpe para pararlo. El agarre izquierdo apoya las armas a dos manos. **R3** guarda el arma. Con una runa o pergamino, apunta con la mira del visor y pulsa el gatillo derecho. |
+| Arco y ballesta | Mantén el gatillo derecho sobre el hombro derecho, lleva la flecha a la cuerda, tensa y suelta. Para un virote, usa el gatillo izquierdo sobre el hombro izquierdo, tira por la guía hasta que encaje, suelta y dispara con el derecho. |
+| Trepar y nadar | Alterna los agarres y tira hacia arriba. Con las manos abiertas, empuja el agua hacia atrás para avanzar y hacia abajo para subir. |
+
+[Instalación](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.4/installer/release-guides/Install.es.md) · [Controles](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.4/installer/release-guides/Controls.es.md) · [Guía del jugador](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.4/installer/release-guides/README.es.md)
