@@ -1,6 +1,8 @@
 # Earlier Windows builds
 
-For Gothic 1 Remake Build106, download **GothicVR-0.3.374-Setup-Win64.zip** from the [0.3.374 release](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374). Extract the ZIP and run `Setup.exe`. For the corresponding development files, choose **GothicVR-0.3.374-Source.zip** on the same page.
+For Gothic 1 Remake Build106, download **GothicVR-0.3.4-Setup-Win64.zip** from the [0.3.4 release](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4). Extract the ZIP and run `Setup.exe`. For the corresponding development files, choose **GothicVR-0.3.4-Source.zip** on the same page.
+
+The original code in [0.3.4](GothicVR-0.3.4/) is under [MIT](COPYING). For earlier snapshots see the original notices for [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) and [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md). The new numbering starts after 0.3.374.
 
 | Version | Changes in that build |
 | --- | --- |
@@ -8,10 +10,14 @@ For Gothic 1 Remake Build106, download **GothicVR-0.3.374-Setup-Win64.zip** from
 | 0.3.311 | Introduced hands-on cooking with the frying pan or ladle and recipe selection by stick. The paper map could be taken from the centre of the B wheel. Reinstallation preserved VR calibration. |
 | 0.3.316 | The B wheel reused item icons. The handheld map showed position, heading, discovered locations and markers. This build restored NPC loot icons and actions, added a hand-held hookah mouthpiece and shipped English and Russian guides. |
 | 0.3.330 | Improved hand contact, wall sliding, grips and throws. Added pencil drawing and erasing on the map, seated item use, a dedicated cooking and alchemy menu and a dropped torch that lights dry ground. |
+| [0.3.359](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.359) | Local preparation of optional game assets. |
+| [0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374) | Five-language setup and player guides, revised inventory and quick slots. |
 
 ## Архив версий для Windows
 
-Для Gothic 1 Remake Build106 скачайте **GothicVR-0.3.374-Setup-Win64.zip** со [страницы 0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374), распакуйте и запустите `Setup.exe`. Исходники этой версии лежат рядом в **GothicVR-0.3.374-Source.zip**.
+Для Gothic 1 Remake Build106 скачайте **GothicVR-0.3.4-Setup-Win64.zip** со [страницы 0.3.4](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4), распакуйте и запустите `Setup.exe`. Исходники этой версии лежат рядом в **GothicVR-0.3.4-Source.zip**.
+
+Собственный код [0.3.4](GothicVR-0.3.4/) доступен по [MIT](COPYING). Ранее выпущенные версии [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) и [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md) сохраняют исходные лицензии. Новая нумерация начинается после 0.3.374.
 
 | Версия | Что в ней появилось |
 | --- | --- |
@@ -19,3 +25,5 @@ For Gothic 1 Remake Build106, download **GothicVR-0.3.374-Setup-Win64.zip** from
 | 0.3.311 | Можно было взять сковороду за ручку, помешать еду половником и выбрать рецепт стиком. Карту доставали из центра круга B. Переустановка сохраняла калибровку VR. |
 | 0.3.316 | Круг B начал повторно использовать иконки предметов. На переносной карте появились направление героя, открытые места и метки. Вернулись иконки и кнопки обыска, у кальяна появился мундштук для правой руки. В раздачу вошли руководства на русском и английском. |
 | 0.3.330 | Улучшились упор ладони, скольжение вдоль стены, хват и бросок. Появились рисунки карандашом и ластик на карте, использование предметов сидя и отдельное меню готовки и алхимии. Брошенный факел продолжал освещать сухую землю. |
+| [0.3.359](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.359) | Подготовка дополнительных ресурсов из локальной копии игры. |
+| [0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374) | Установщик и инструкции на пяти языках, обновлённый инвентарь и быстрые слоты. |

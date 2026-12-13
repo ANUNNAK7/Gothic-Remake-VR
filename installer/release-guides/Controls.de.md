@@ -1,8 +1,14 @@
-# Gothic Remake VR 0.3.374 · Quest-Steuerung
+# Gothic Remake VR 0.3.4 · Quest-Steuerung
 
 [English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md)
 
 [Installation](Install.de.md) · [Spielerhandbuch](README.de.md)
+
+## VR-Einstellungen, Malen und Interaktionen
+
+Öffne die VR-Einstellungen im Hauptmenü oder im Pausenmenü mit **R3**. Wähle Stehen oder Sitzen. Starte die automatische Armkalibrierung mit **A**, schau geradeaus und strecke beide Arme für eine Sekunde seitlich auf Schulterhöhe aus. Die geschätzten Armlängen werden gespeichert. Mit **X** kannst du vorher abbrechen. Die Augenhöhe ist getrennt einstellbar. Drücke im Sitzen den rechten Stick nach unten, um dich zu ducken und Dinge vom Boden zu nehmen. Wiederhole die Bewegung zum Aufrichten. Leistungsanzeige und Grafikprofile findest du im selben Menü.
+
+Der rechte Abzug wechselt an der Staffelei zwischen drei Pinselbreiten und einem Schwamm. Ein Ende mischt die Farben, das andere radiert. Die Holzpalette behält die Farbfächer. Bücher reagieren auf Berührung, einzelne Bilder erscheinen auf Papier. Halte an einem freien kleinen Hocker **A**, weise ihm einen Platz zu und stelle ihn über das **B**-Rad auf. Reservierte Hocker bleiben stehen.
 
 A und B sitzen rechts, X und Y links. Der **Abzug** liegt unter dem Zeigefinger, die **Grifftaste** seitlich unter dem Mittelfinger. „Stick drücken“ bedeutet, ihn gerade hineinzudrücken. Beide Hände funktionieren mit OpenXR und OpenVR. Bei leerer rechter Hand beugt langsames Drücken des Abzugs den Zeigefinger. OpenVR kann zusätzlich die vom Controller gemeldete Fingerbeugung verwenden.
 

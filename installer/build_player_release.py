@@ -19,16 +19,17 @@ from github.build_asset_tools import player_asset_files
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = "0.3.374"
+VERSION = "0.3.4"
 MOD = ROOT / ("GothicVR-" + VERSION)
 OUT = ROOT / ("GothicVR-" + VERSION + "-Public")
 ARCHIVE = "GothicVR-" + VERSION + "-Setup-Win64.zip"
 DONOR = next((p for p in (ROOT/ARCHIVE, OUT/ARCHIVE,
+                         ROOT/"GothicVR-0.3.374-Public/GothicVR-0.3.374-Setup-Win64.zip",
                          ROOT/"GothicVR-0.3.359-Public/GothicVR-0.3.359-Setup-Win64.zip",
                          ROOT/"GothicVR-0.3.330-Release/GothicVR-0.3.330-Win64.zip") if p.is_file()), ROOT/ARCHIVE)
 DONOR_HASH = "570f70d86e00df0d35cf36e1bcdf3e941e15d270cc3fa8576706cb41ae7ead4a"
 VENDOR_MANIFEST_HASH = "c8badc7f5ca7a76f8a5fd29dd78483b81bbbaf5ddcfe8e206dbda8f385bc9bf5"
-OPTIONAL_MANIFEST_HASH = "a445498c7d96d8dab350d4eff93264e085ba34277be83918a8bf95249dd9e5a0"
+OPTIONAL_MANIFEST_HASH = "54f37c0cfd79b20c2f3da225292c9134df70970ea28c5969f8261a996222ec7e"
 PLUGIN_HASHES = {"GothicVRFingerInput.dll":"00b7d2dad6f1c204a6ee185765a236d4df949245e32a45d9783bbf9f3512eda3",
                  "GothicVRCursor.dll":"51bfbc5eb9a52a13cef5240771525ee68d898405d23a51e2a56e1868afc71d0e"}
 OPENXR_PLUGIN_HASHES = {
@@ -41,8 +42,15 @@ GUIDES = tuple(stem + suffix + ".md" for stem in ("README", "Install", "Controls
 def asset_tools():
     return {"AssetTools/" + name: path for name, path in player_asset_files(ROOT, VERSION).items()}
 
+def notices():
+    names = ("DotNet-ThirdParty.txt", "DotNet.txt", "GORE-ThirdParty.md", "GORE.txt", "OpenVR.txt",
+             "OpenXR.txt", "PyOpenVR.txt", "Python.txt", "UEVR-API-MIT.txt", "UEVR.txt")
+    files = {"licenses/" + name: ROOT/"licenses"/name for name in names}
+    files.update({name: HERE/"github"/name for name in ("COPYING", "THIRD_PARTY.md")})
+    return files
+
 def player_files():
-    return {"Setup.exe", "GothicVR.exe", *GUIDES, *asset_tools()}
+    return {"Setup.exe", "GothicVR.exe", *GUIDES, *asset_tools(), *notices()}
 CSC = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 
 
@@ -53,7 +61,7 @@ def digest(data):
 def controller_profile_files(mod, version, development_plugins=False):
     files = [mod/"plugins/GothicVRFingerInput.dll", HERE/"cursor/bin/GothicVRCursor.dll"]
     hashes = PLUGIN_HASHES
-    if tuple(map(int, version.split("."))) >= (0, 3, 370):
+    if version not in ("0.3.330", "0.3.359"):
         files.append(mod/"plugins/GothicVRControllerActions.dll")
         hashes = {**PLUGIN_HASHES, **OPENXR_PLUGIN_HASHES}
         manifest = "openxr_layers/GothicVRControllerActions.json"
@@ -85,8 +93,8 @@ def read_donor(work, archive):
     destination = work / "donor-payload.zip"
     extract_payload(setup, destination)
     with zipfile.ZipFile(destination) as base:
-        if base.read("release.txt").decode("ascii").strip() not in ("0.3.330", "0.3.359", VERSION):
-            raise ValueError("Supply the 0.3.359 or matching GothicVR public setup ZIP as the build dependency donor.")
+        if base.read("release.txt").decode("ascii").strip() not in ("0.3.330", "0.3.359", "0.3.374", VERSION):
+            raise ValueError("Supply the 0.3.374 or matching GothicVR public setup ZIP as the build dependency donor.")
         if len(set(base.namelist())) != len(base.namelist()):
             raise ValueError("Duplicate entries in donor payload")
         rows = {r["file"]: r for r in json.loads(base.read("files.json")) if vendor_row(r["file"])}
@@ -100,6 +108,18 @@ def read_donor(work, archive):
                 raise ValueError("Invalid donor file: " + name)
             payload[name] = data
     return rows, payload
+
+
+def optional_asset_manifest(version):
+    raw = (HERE / "optional-assets.json").read_bytes().replace(b"\r\n", b"\n")
+    if digest(raw) != OPTIONAL_MANIFEST_HASH:
+        raise ValueError("Optional asset fingerprints differ from the tested release.")
+    if version in ("0.3.330", "0.3.359", "0.3.374"):
+        return raw
+    manifest = json.loads(raw)
+    del manifest["groups"]["GothicVRLuteCache"]
+    manifest["remake_lute_catalog"] = 1
+    return json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
 def build(work, donor=DONOR, development_plugins=False):
@@ -140,13 +160,10 @@ def build(work, donor=DONOR, development_plugins=False):
 
     for target, data in controller_profile_files(MOD, VERSION, development_plugins):
         runtime("profile", target, data)
-    if tuple(map(int, VERSION.split("."))) >= (0, 3, 370):
+    if VERSION not in ("0.3.330", "0.3.359"):
         put("app/docs/licenses/OpenXR.txt", (MOD/"native/OpenXRControllerActions/sdk/LICENSE").read_bytes(),
             "app", "docs/licenses/OpenXR.txt")
-    optional_manifest = (HERE / "optional-assets.json").read_bytes().replace(b"\r\n",b"\n")
-    if digest(optional_manifest) != OPTIONAL_MANIFEST_HASH:
-        raise ValueError("Optional asset fingerprints differ from the tested release.")
-    put("optional-assets.json", optional_manifest)
+    put("optional-assets.json", optional_asset_manifest(VERSION))
     put("external_resources.pyc", pyc(HERE / "external_resources.py"))
     for name, data in (("player_text.pyc", pyc(HERE / "player_text.py")),
                        ("player_languages.tsv", (HERE / "player_languages.tsv").read_bytes())):
@@ -166,6 +183,9 @@ def build(work, donor=DONOR, development_plugins=False):
         "app", "docs/licenses/OpenVR.txt")
     for name in ("COPYING", "THIRD_PARTY.md"):
         put("app/docs/" + name, (HERE / "github" / name).read_bytes(), "app", "docs/" + name)
+    for name, path in notices().items():
+        if name.startswith("licenses/"):
+            put("app/docs/" + name, path.read_bytes(), "app", "docs/" + name)
     put("setup_core.pyc", pyc(HERE / "setup_core.py"))
     win_game = pyc(HERE / "win_game.py")
     put("win_game.pyc", win_game)
@@ -179,7 +199,9 @@ def build(work, donor=DONOR, development_plugins=False):
                     "/reference:System.Windows.Forms.dll", "/out:" + str(launcher),
                     "/resource:"+str(HERE/"player_languages.tsv")+",GothicVR.Languages",
                     "/main:Launcher","/reference:System.Drawing.dll",str(HERE/"PlayerLanguage.cs"),
-                    str(HERE/"RuntimeChoice.cs"),str(HERE / "Launcher.cs"), str(version_info)], check=True)
+                    "/reference:System.Net.Http.dll", "/reference:System.Runtime.Serialization.dll",
+                    str(HERE/"RuntimeChoice.cs"),str(HERE / "Launcher.cs"), str(HERE/"LauncherUpdates.cs"),
+                    str(version_info)], check=True)
     put("app/GothicVR.exe", launcher.read_bytes(), "app", "GothicVR.exe")
     chooser = work / "GothicVRRuntime.exe"
     subprocess.run([str(CSC), "/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/codepage:65001",
@@ -198,7 +220,7 @@ def build(work, donor=DONOR, development_plugins=False):
         if lower.endswith((".ps1",".py",".cpp",".cs",".pdb",".bak",".lnk",".as.disabled")):
             raise ValueError("Development file: " + name)
         if lower.startswith(("runtime/game/g1r/content/", "app/uevr/")) or lower.endswith(
-            (".gpart", ".gjaw", ".gcollar", ".wav", ".bank", ".gva", ".ogg", ".mp3", ".pak", ".utoc", ".ucas", ".png", ".uasset", ".uexp")
+            (".gface", ".gpart", ".gjaw", ".gcollar", ".wav", ".bank", ".gva", ".ogg", ".mp3", ".pak", ".utoc", ".ucas", ".png", ".uasset", ".uexp")
         ):
             raise ValueError("External runtime or game media in public setup: " + name)
         for enc,offset in (("utf-8",0),("utf-16le",0),("utf-16le",1)):
@@ -222,7 +244,7 @@ def build(work, donor=DONOR, development_plugins=False):
         z.write(launcher,launcher.name)
         for name in GUIDES:
             z.writestr(name,payload["docs/"+name])
-        for name, path in sorted(asset_tools().items()):
+        for name, path in sorted({**asset_tools(), **notices()}.items()):
             z.write(path, name)
     with zipfile.ZipFile(archive) as z:
         assert set(z.namelist())==player_files() and z.testzip() is None
@@ -235,7 +257,7 @@ def build(work, donor=DONOR, development_plugins=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--donor", type=Path, default=DONOR, help="GothicVR 0.3.359 or matching public Setup Win64 ZIP")
+    parser.add_argument("--donor", type=Path, default=DONOR, help="GothicVR 0.3.374 or matching public Setup Win64 ZIP")
     parser.add_argument("--development-plugins", action="store_true", help="Package locally rebuilt finger/cursor DLLs; gameplay assets and donor runtimes remain pinned")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)

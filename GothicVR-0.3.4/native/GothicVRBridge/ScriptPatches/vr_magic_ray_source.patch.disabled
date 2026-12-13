@@ -1,0 +1,5 @@
+--- a/Script/GAS/Abilities/Spells/Visuals/Electric/LightningRayVisual.as
++++ b/Script/GAS/Abilities/Spells/Visuals/Electric/LightningRayVisual.as
+@@ -117,1 +117,2 @@
++            pos = UGothicVRInventoryBridge.GetDefaultObject().GetVRMagicOrigin(m_Source, pos);
+             FVector targetPos = GetTargetPosition();     

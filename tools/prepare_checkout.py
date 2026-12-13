@@ -12,15 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "installer"))
 from release_payload import extract_payload
 
-VERSION = "0.3.374"
+VERSION = "0.3.4"
 MOD = Path("GothicVR-" + VERSION)
 FILES = {
     "app/GothicVRRuntime.exe": MOD / "tools/GothicVRRuntime.exe",
     "runtime/profile/plugins/GothicVRFingerInput.dll": MOD / "plugins/GothicVRFingerInput.dll",
     "runtime/profile/plugins/GothicVRCursor.dll": Path("installer/cursor/bin/GothicVRCursor.dll"),
 }
-if tuple(map(int, VERSION.split("."))) >= (0, 3, 370):
-    FILES["runtime/profile/plugins/GothicVRControllerActions.dll"] = MOD / "plugins/GothicVRControllerActions.dll"
+FILES["runtime/profile/plugins/GothicVRControllerActions.dll"] = MOD / "plugins/GothicVRControllerActions.dll"
 
 
 def restore(archive, expected_hash, scratch):

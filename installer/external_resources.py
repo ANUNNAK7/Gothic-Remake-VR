@@ -38,7 +38,7 @@ def official_archive(folder):
     if matches(target, UEVR_HASH):
         return target
     print(text("downloading"), flush=True)
-    request = urllib.request.Request(UEVR_URL, headers={"User-Agent":"GothicVR-Setup/0.3.374"})
+    request = urllib.request.Request(UEVR_URL, headers={"User-Agent":"GothicVR-Setup/0.3.4"})
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         part = Path(tmp)/"uevr.zip"
         try:
@@ -82,8 +82,10 @@ def optional_plan(game, profile, source, stage, manifest):
     available = {}
     found_source = False
     for group, files in manifest["groups"].items():
-        target = content/group
+        target = content/("Paks/~mods" if group=="GothicVREasels" else group)
         imported = source/group if source else None
+        if source and group == "GothicVREasels" and not imported.is_dir():
+            imported = source/"Paks/~mods"
         if source and group == "Paks/~mods" and not imported.is_dir():
             imported = source/"wind"
         supplied = imported is not None and imported.is_dir() and any((imported/n).is_file() for n in files)
@@ -105,16 +107,18 @@ def optional_plan(game, profile, source, stage, manifest):
                     satisfied.add(name)
         # Container parts and their metadata are published as a group. A partial set
         # from a local source should not leave a half-installed Unreal container.
-        if supplied and group in ("Paks/~mods", "GothicVRPreparedParts") and len(satisfied) != len(files):
+        if supplied and group in ("Paks/~mods", "GothicVREasels", "GothicVRPainting", "GothicVRPreparedParts") and len(satisfied) != len(files):
             raise ValueError(text("incomplete", group))
         plan.extend(staged)
         available[group] = satisfied
     if source and not found_source:
         raise ValueError(text("no_assets"))
     voices = [v for v in manifest["voices"] if v["file"] in available["GothicVRVoices"]]
-    tracks = {n:manifest["groups"]["GothicVRLuteCache"][n] for n in sorted(available["GothicVRLuteCache"])}
-    for filename, data in (("gothic_vr_understood.json", {"schema":1,"clips":voices}),
-                           ("gothic_vr_lute_repertoire.json", {"schema":1,"tracks":tracks})):
+    records = [("gothic_vr_understood.json", {"schema":1,"clips":voices})]
+    if "GothicVRLuteCache" in available:
+        tracks = {n:manifest["groups"]["GothicVRLuteCache"][n] for n in sorted(available["GothicVRLuteCache"])}
+        records.append(("gothic_vr_lute_repertoire.json", {"schema":1,"tracks":tracks}))
+    for filename, data in records:
         file = stage/filename
         file.write_text(json.dumps(data,ensure_ascii=False),encoding="utf-8")
         plan.append((profile/"data"/filename,file))

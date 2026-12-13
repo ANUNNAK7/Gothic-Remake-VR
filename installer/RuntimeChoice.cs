@@ -185,13 +185,17 @@ internal static class RuntimeChoice {
         } else AtomicWrite(preference, p => File.WriteAllText(p, selected, new UTF8Encoding(false)));
     }
 
+    internal static void ShowSelection(IWin32Window owner, string language) {
+        using (var form = CreateDialog(language, Preference)) {
+            if (form.ShowDialog(owner) == DialogResult.OK) SaveSelection(form, Preference);
+        }
+    }
+
     static int Choose() {
         Application.EnableVisualStyles();
         string ini = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                                   @"G1R\Saved\Config\Windows\GameUserSettings.ini");
-        using (var form = CreateDialog(DisplayLanguage(ini, CultureInfo.CurrentUICulture), Preference)) {
-            if (form.ShowDialog() == DialogResult.OK) SaveSelection(form, Preference);
-        }
+        ShowSelection(null, DisplayLanguage(ini, CultureInfo.CurrentUICulture));
         return 0;
     }
 

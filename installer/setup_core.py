@@ -28,6 +28,15 @@ UEVR_HASH = "4cd6932d1d01168178aef70499d40b101ea6f19868cf76099d8e0087ef8dc6d8"
 UEVR_FILES = ("revision.txt", "openvr_api.dll", "openxr_loader.dll", "UEVRBackend.dll",
               "UEVRPluginNullifier.dll", "UEVRInjector.exe", "UEVRInjector.dll.config", "LuaVR.dll")
 STEMS = ("oldCampGomez_day_LUTE", "newCampTavern_LUTE", "oldCampRing_day_LUTE", "oldCampRing_night_LUTE")
+# SHA-256 of the playable PCM exports from Build106's Music.bank. The tavern
+# entry identifies the established edit with the silent ends removed.
+REMAKE_LUTE_SHA256 = {
+    "oldCampGomez_day_LUTE": "dc5331050e45983f79c2e9b1241d1e134000d1059d9cffe850cd0932368a9cda",
+    "newCampTavern_LUTE": "4f2dd866c86d4f2237b7838f4f2efad08ae93566a93294dcd5869817d9b3064e",
+    "oldCampRing_day_LUTE": "387a73911adf6dcfc9b4e06b528704e32d50de373c6810c284c1d81b3717f262",
+    "oldCampRing_night_LUTE": "a64a6cac828be30a3877346268576bf5de59a2e3dccda8fc9a8ac2d2d98b3d21",
+    "newCampRiceLord_day_LUTE": "0a4d41726a5001e87dd584554f27861884eb727ce6b7c60098d4c857d916bfc0",
+}
 CREATE_HIDDEN = subprocess.CREATE_NO_WINDOW
 
 
@@ -92,6 +101,55 @@ def extract_stem(bank, name, folder, tool=None):
         if src.getnframes() < 48000 or src.getsampwidth() != 2:
             raise ValueError(text("wav",name))
     return files[0]
+
+
+def lute_cache_plan(game, profile, stage, tool, remake_only=False):
+    bank = game / BANK
+    cache = game / "G1R/Content/GothicVRLuteCache"
+    marker = profile / "data/gothic_vr_lute_cache.json"
+    bank_hash = sha(bank).upper()
+    try:
+        previous = json.loads(marker.read_text("utf-8-sig"))
+    except (OSError, ValueError):
+        previous = None
+
+    if remake_only:
+        expected = REMAKE_LUTE_SHA256
+    else:
+        expected = dict.fromkeys(STEMS)
+        if (isinstance(previous, dict) and previous.get("schema") == 2
+                and previous.get("bank_sha256") == bank_hash and isinstance(previous.get("tracks"), list)):
+            for row in previous["tracks"]:
+                if (isinstance(row, dict) and isinstance(row.get("name"), str)
+                        and row["name"] in expected and isinstance(row.get("sha256"), str)):
+                    expected[row["name"]] = row["sha256"].lower()
+
+    plan, tracks = [], []
+    for name, fingerprint in expected.items():
+        target = cache / (name + ".wav")
+        if fingerprint and target.is_file() and sha(target) == fingerprint:
+            digest = fingerprint
+        else:
+            src = extract_stem(bank, name, stage / "music", tool)
+            digest = sha(src)
+            if name == "newCampTavern_LUTE" and digest == "47121fc5b75756299c1d4ff3e3047acf9e5b27b7a5f8b4aef94a79d51be362e5":
+                pcm = src.read_bytes()
+                data = bytearray(pcm[:44]) + pcm[44+70080*4:44+5040000*4]
+                data[4:8] = (len(data)-8).to_bytes(4, "little")
+                data[40:44] = (len(data)-44).to_bytes(4, "little")
+                src.write_bytes(data)
+                digest = sha(src)
+            if remake_only and digest != fingerprint:
+                raise ValueError(text("damaged", target.name))
+            plan.append((target, src))
+        tracks.append(dict(name=name, sha256=digest.upper()))
+
+    record = dict(schema=2, bank_sha256=bank_hash, tracks=tracks)
+    if record != previous:
+        src = stage / "lute.json"
+        src.write_text(json.dumps(record), encoding="utf-8")
+        plan.append((marker, src))
+    return plan
 
 
 def preview(game, output):
@@ -276,9 +334,11 @@ def install(roots, desktop=False, resources=None, downloads=None):
                 raise ValueError("The bundled UEVR runtime is incomplete.")
         plan = []
         summary = ""
+        remake_lutes = False
         if bootstrap.is_file():
             from external_resources import optional_plan, uevr_plan
             manifest = json.loads(bootstrap.read_bytes())
+            remake_lutes = manifest.get("remake_lute_catalog") == 1
             plan.extend(uevr_plan(roots["app"], stage, downloads, manifest["uevr"]))
             additions, summary = optional_plan(game, roots["profile"], resources, stage, manifest)
             plan.extend(additions)
@@ -312,31 +372,8 @@ def install(roots, desktop=False, resources=None, downloads=None):
                     with z.open(name) as inp, src.open("wb") as out:
                         shutil.copyfileobj(inp, out)
                     plan.append((roots["app"] / "UEVR" / name, src))
-        print(text("lutes"), flush=True)
-        cache = game / "G1R/Content/GothicVRLuteCache"
-        marker = roots["profile"] / "data/gothic_vr_lute_cache.json"
-        bank_hash = sha(game / BANK).upper()
-        try:
-            record = json.loads(marker.read_text("utf-8-sig"))
-            ready = (record["schema"] == 2 and record["bank_sha256"] == bank_hash
-                     and [r["name"] for r in record["tracks"]] == list(STEMS)
-                     and all(sha(cache / (r["name"] + ".wav")).upper() == r["sha256"] for r in record["tracks"]))
-        except (OSError, ValueError, KeyError, TypeError):
-            ready = False
-        if not ready:
-            tracks = []
-            for name in STEMS:
-                src = extract_stem(game / BANK, name, stage / "music", sources["tools/gore.exe"])
-                if name == STEMS[1] and sha(src) == "47121fc5b75756299c1d4ff3e3047acf9e5b27b7a5f8b4aef94a79d51be362e5":
-                    data = bytearray(src.read_bytes()[:44]) + src.read_bytes()[44+70080*4:44+5040000*4]
-                    data[4:8] = (len(data)-8).to_bytes(4, "little")
-                    data[40:44] = (len(data)-44).to_bytes(4, "little")
-                    src.write_bytes(data)
-                plan.append((cache / (name + ".wav"), src))
-                tracks.append(dict(name=name, sha256=sha(src).upper()))
-            src = stage / "lute.json"
-            src.write_text(json.dumps(dict(schema=2, bank_sha256=bank_hash, tracks=tracks)), encoding="utf-8")
-            plan.append((marker, src))
+        print(text("remake_lutes" if remake_lutes else "lutes"), flush=True)
+        plan.extend(lute_cache_plan(game, roots["profile"], stage, sources.get("tools/gore.exe"), remake_lutes))
         font = roots["profile"] / "fonts/gothicvr-arial.ttf"
         if not font.exists():
             fonts = Path(os.environ["WINDIR"]) / "Fonts"

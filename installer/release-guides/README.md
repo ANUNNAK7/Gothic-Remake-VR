@@ -1,6 +1,12 @@
-# Gothic Remake VR 0.3.374
+# Gothic Remake VR 0.3.4
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md)
+
+**VR settings, art and physical interaction**
+
+Open **VR Settings** from the main menu or pause screen with **R3**. Choose standing or seated play. Select automatic arm calibration, press **A**, look forward and hold both arms out at shoulder height for a second. The game saves the estimates for each arm. **X** cancels before completion. Eye offsets are independent. In seated mode, push the right stick down to crouch and reach items on the floor. Use the same stick again to stand. The settings panel also controls performance metrics and graphics profiles.
+
+The cooking menu shows ingredients, quantities and progress. Hands stay under your control at the pan and cauldron. This release also improves close-range contact, facial detail and teeth, and reduces repeated collision tests. The launcher can check GitHub for new releases and has links to the repository and Discord.
 
 Gothic Remake VR is a seated or standing PCVR mod for the Steam game. The hero keeps a tracked body, hands, sleeves and shadows. You can play with Quest 3 Touch Plus through OpenXR or OpenVR (SteamVR). The menus follow Gothic’s **text language** in English, Russian, German, Polish or Spanish, independently of the voice language.
 
@@ -8,7 +14,7 @@ Install on Windows x64 with Steam **Build106_CL176207**. Extract the complete pl
 
 ## First steps
 
-Aim the right controller in your own inventory (**X**). The visible ray and selection now follow the same direction. Right trigger selects, **A** uses, **B** drops one permitted item, **X** goes back. The headset player confirmed the ray and inventory in 374. The quick-slot editor restores missing icons when reopened. A lute, water pipe or bedroll can replace an occupied item slot even with all eight full.
+Aim the right controller in your own inventory (**X**). The visible ray and selection now follow the same direction. Right trigger selects, **A** uses, **B** drops one permitted item, **X** goes back. The quick-slot editor restores missing icons when reopened. A lute, water pipe or bedroll can replace an occupied item slot even with all eight full.
 
 Grip world objects, throw and catch them, stow them at your chest, climb and swim. Meet melee attacks with your guard, draw a bow or cock a crossbow by hand and cast from your palm. Pull the map from the centre of the B wheel to draw or erase on it. Cook and brew from the recipe panel, play the lute and talk to characters. A red name marks another person’s property; taking it by hand can alert witnesses. [Controller guide](Controls.md)
 
@@ -18,4 +24,4 @@ Press **Y**, then click the right stick. Adjust eye level in centimetres, recent
 
 If the headset has audio but no image, check the selected runtime, headset connection and active OpenXR provider or SteamVR, then restart via the launcher. If the inventory cursor freezes, open **Insert → LuaLoader → Script UI**, restart the menu cursor, wait for the ready message, close the overlay and focus the Gothic window. If Setup cannot find the game, choose the Steam folder containing G1R. To repair files or stereo shadows, exit Gothic completely and run Setup again.
 
-Unofficial fan mod by **Anunnak & Codex**. Original mod code: GPL-3.0-only. The release includes the corresponding source archive and third-party notices. [UEVR](https://github.com/praydog/UEVR)
+Unofficial fan mod by **Anunnak & Codex**. The original mod code is licensed under MIT. The release includes the corresponding source archive and third-party notices. [UEVR](https://github.com/praydog/UEVR)

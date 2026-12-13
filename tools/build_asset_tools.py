@@ -8,6 +8,7 @@ MEMBERS = (
     "creature_parts_355.json", "player_assets_359.json", "bake_proximal_skin.py",
     "prepare_close_parts.py", "project_close_edges.py", "prepare_loose_jaws.py",
     "stock_jaw_morph.py", "transfer_stock_jaw.py", "proximal_skin_sha256.json",
+    "prepare_face_detail.py", "face_detail_sha256.json", "build_easel_override.py", "bake_oil_paint.py", "PaletteWood.png",
     "loose_jaws_sha256.json", "cut_reference.py", "cut_reference_371.json",
 )
 

@@ -7,7 +7,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = "0.3.374"
+VERSION = "0.3.4"
 MOD = ROOT / ("GothicVR-" + VERSION)
 TEMPLATES = HERE / "github"
 RELEASE = ROOT / (MOD.name + "-Public")
@@ -22,6 +22,8 @@ def source_files():
             raise ValueError(f"Missing file or duplicate source entry: {source}")
         files[key] = source
 
+    for path in sorted((ROOT / "licenses").glob("*")):
+        add(path, path.relative_to(ROOT))
     for name in ("README.md", "README.ru.md", "README.de.md", "README.pl.md", "README.es.md",
                  "DEVELOPMENT.md", "COPYING", "THIRD_PARTY.md", "requirements-dev.txt"):
         add(TEMPLATES / name, name)
@@ -30,6 +32,8 @@ def source_files():
         add(TEMPLATES / name, Path("tools") / name)
     for suffix in ("", ".ru", ".de", ".pl", ".es"):
         add(TEMPLATES / ("AssetTools" + suffix + ".md"), Path("tools/asset-guides") / ("README" + suffix + ".md"))
+    for name in ("COPYING", "THIRD_PARTY.md"):
+        add(TEMPLATES / name, Path("tools/asset-guides") / name)
     add(TEMPLATES / "build_asset_tools.py", "tools/build_asset_tools.py")
     for pattern in ("scripts/*.lua", "native/GothicVRBridge/*.json", "native/GothicVRBridge/Script/*.as",
                     "native/GothicVRBridge/ScriptPatches/*.patch*", "native/FingerInput/API.h", "native/FingerInput/openvr_capi.h",
@@ -40,11 +44,11 @@ def source_files():
                     "native/OpenXRControllerActions/tests/*.cpp", "native/OpenXRControllerActions/tests/*.ps1",
                     "native/OpenXRControllerActions/tests/README.md",
                     "openxr_layers/GothicVRControllerActions.json",
-                    "tests/test_*.py", "tests/foreign_world_grip.lua", "tests/fixtures/*.json", "tests/RuntimeChoiceUI.cs", "tests/trajectory*.json", "tests/outfit_meshes.json", "tools/*.py", "tools/*.json", "tools/Prepare-PlayerAssets.cmd", "tools/Prepare-PlayerAssets.ps1", "mouse_bridge.py"):
+                    "tests/test_*.py", "tests/foreign_world_grip.lua", "tests/fixtures/*.json", "tests/RuntimeChoiceUI.cs", "tests/trajectory*.json", "tests/outfit_meshes.json", "tools/*.py", "tools/*.json", "tools/PaletteWood.png", "tools/Prepare-PlayerAssets.cmd", "tools/Prepare-PlayerAssets.ps1", "mouse_bridge.py"):
         for path in MOD.glob(pattern):
             add(path, path.relative_to(ROOT))
     for name in ("export_source.py", "PlayerLanguage.cs", "player_text.py", "player_languages.tsv", "build_player_release.py", "check_player_release.py", "check_release_launcher.py",
-                 "Launcher.cs", "ReleaseSetup.cs", "RuntimeChoice.cs", "public_menu.py", "public_menu.lua", "public_menu_i18n.lua", "test_public_menu.py",
+                 "Launcher.cs", "LauncherUpdates.cs", "ReleaseSetup.cs", "RuntimeChoice.cs", "public_menu.py", "public_menu.lua", "public_menu_i18n.lua", "test_public_menu.py",
                  "play.py", "win_game.py", "setup_core.py", "telemetry.py", "release_payload.py", "external_resources.py", "optional-assets.json",
                  "cursor/build.ps1", "cursor/cursor_plugin.c", "cursor/CursorRepair.cs", "cursor/gothic_cursor_recovery.lua",
                  "github/COPYING", "github/requirements-dev.txt", "github/source.gitignore", "github/prepare_checkout.py", "github/check.py", "github/build_asset_tools.py"):

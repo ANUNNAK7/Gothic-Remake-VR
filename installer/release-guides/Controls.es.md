@@ -1,8 +1,14 @@
-# Gothic Remake VR 0.3.374 · Controles de Quest
+# Gothic Remake VR 0.3.4 · Controles de Quest
 
 [English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md)
 
 [Instalación](Install.es.md) · [Guía del jugador](README.es.md)
+
+## Ajustes de RV, pintura e interacción
+
+Pulsa **R3** en el menú principal o en pausa y elige jugar de pie o sentado. Inicia la calibración automática con **A**, mira al frente y extiende los brazos a la altura de los hombros durante un segundo. Se guardará una estimación de la longitud de cada brazo. Pulsa **X** para cancelar antes de terminar. Cada modo tiene su propio ajuste de altura. Si juegas sentado, mueve la palanca derecha hacia abajo para agacharte y alcanzar el suelo. Repite el gesto para levantarte. El menú incluye métricas y perfiles gráficos.
+
+En el caballete, usa el gatillo derecho para alternar entre tres grosores de pincel y una esponja. Un extremo mezcla la pintura y el otro la borra. La paleta de madera conserva las casillas de color. Los libros reaccionan al tacto y los dibujos individuales se abren en una hoja. Mantén **A** junto a un taburete pequeño libre, asígnale una casilla y colócalo desde la rueda **B**. Los taburetes reservados permanecen en su sitio.
 
 A y B están en el mando derecho, X e Y en el izquierdo. El **gatillo** se pulsa con el índice. El **agarre** es el botón lateral bajo el dedo corazón. «Haz clic en la palanca» significa presionarla hacia dentro. Ambas manos funcionan en OpenXR y OpenVR. Con la mano derecha vacía, aprieta lentamente el gatillo para doblar el índice. OpenVR también aprovecha los datos de flexión que proporcione el mando.
 

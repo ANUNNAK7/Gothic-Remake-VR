@@ -1,4 +1,4 @@
-"""Run the 374 gameplay tests in separate processes using the active Python environment."""
+"""Run the public gameplay tests in separate processes using the active Python environment."""
 from concurrent.futures import ThreadPoolExecutor
 import argparse
 import json
@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = ROOT / "GothicVR-0.3.374"
+MOD = ROOT / "GothicVR-0.3.4"
 
 
 def run(test):
@@ -30,7 +30,7 @@ if __name__ == "__main__":
     if args.core:
         asset_tests = {
             "test_close_part_format.py", "test_creature_material_slots.py", "test_human_cut_contours.py",
-            "test_loose_jaws.py", "test_molerat_parts.py", "test_prepared_parts.py",
+            "test_face_detail.py", "test_rigid_dentition.py", "test_loose_jaws.py", "test_molerat_parts.py", "test_prepared_parts.py",
             "test_retained_skin.py", "test_understood_audio.py", "test_wind_guard_asset.py",
         }
         print("External asset checks omitted:", ", ".join(sorted(asset_tests)))

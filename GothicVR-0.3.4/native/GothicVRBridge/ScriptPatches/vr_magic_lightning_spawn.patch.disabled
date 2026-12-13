@@ -1,0 +1,9 @@
+--- a/Script/GAS/Abilities/Spells/Spells/Electric/GA_Spell_BallLightning.as
++++ b/Script/GAS/Abilities/Spells/Spells/Electric/GA_Spell_BallLightning.as
+@@ -60,4 +60,6 @@
+     FVector GetSpawnPositionServer_Scriptable(AGothicCharacter owner,
+                                               TSubclassOf<UObject> actorToSpawnClass) const
+     {
++        auto VR = UGothicVRInventoryBridge.GetDefaultObject();
++        if (VR.HasVRMagicPose(owner)) return VR.GetVRProjectileSpawnOrigin();
+         const auto spellConfig = GetSpellConfigurationContainer().GetSpellConfig();

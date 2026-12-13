@@ -1,8 +1,14 @@
-# Gothic Remake VR 0.3.374 · Sterowanie Quest
+# Gothic Remake VR 0.3.4 · Sterowanie Quest
 
 [English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md)
 
 [Instalacja](Install.pl.md) · [Poradnik gracza](README.pl.md)
+
+## Ustawienia VR, malowanie i interakcje
+
+W menu głównym lub podczas pauzy naciśnij **R3**. Wybierz grę na stojąco lub siedząco. Uruchom automatyczną kalibrację przyciskiem **A**, patrz przed siebie i przez sekundę trzymaj ręce rozłożone na wysokości barków. Gra zapisze oszacowaną długość każdej ręki. Przed zakończeniem możesz anulować przyciskiem **X**. Każdy tryb ma osobną wysokość oczu. Siedząc, wychyl prawy drążek w dół, żeby kucnąć i sięgnąć podłogi. Powtórz, aby wstać. To samo menu zawiera statystyki wydajności i profile grafiki.
+
+Przy sztaludze prawy spust przełącza trzy grubości pędzla i gąbkę. Jedna końcówka miesza farby, druga je ściera. Drewniana paleta zachowuje pola kolorów. Książki reagują na dotyk, a pojedyncze rysunki pojawiają się na kartce. Przy wolnym małym stołku przytrzymaj **A**, przypisz mu pole i ustaw go z koła **B**. Zarezerwowane stołki zostają na miejscu.
 
 A i B są na prawym kontrolerze, X i Y na lewym. **Spust** naciskasz palcem wskazującym, boczny **chwyt** środkowym. Kliknięcie drążka oznacza wciśnięcie go do środka. Obie ręce działają w OpenXR i OpenVR. Kiedy prawa dłoń jest pusta, powolne wciskanie spustu zgina palec wskazujący. OpenVR wykorzystuje także dane o zgięciu palców udostępniane przez kontroler.
 

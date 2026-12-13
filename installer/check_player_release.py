@@ -12,14 +12,14 @@ import sys
 import tempfile
 import zipfile
 
-from build_player_release import ARCHIVE, CSC, DONOR, GUIDES, HERE, MOD, OUT, VERSION, asset_tools, player_files
+from build_player_release import ARCHIVE, CSC, DONOR, GUIDES, HERE, MOD, OUT, VERSION, asset_tools, player_files, notices
 from check_release_launcher import check_launcher
 from lupa.lua54 import LuaRuntime
 from public_menu import public_lua
 
 
 def audit_payload(pkg, manifest):
-    media = {".gpart",".gjaw",".gcollar",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
+    media = {".gface",".gpart",".gjaw",".gcollar",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
     blocked = {v for group in manifest["groups"].values() for v in group.values()}
     blocked.update(manifest["uevr"].values())
     from external_resources import UEVR_HASH
@@ -53,7 +53,14 @@ def check(original, folder, donor=DONOR, uevr=None, assets=None, guides=None):
         assert set(release.namelist())==player_files() and release.testzip() is None
         for name,path in asset_tools().items():
             assert release.read(name)==path.read_bytes(), name
-            assert path.suffix in (".ps1",".cmd",".py",".json",".md") or path.name=="COPYING", name
+            if name=="AssetTools/PaletteWood.png":
+                assert hashlib.sha256(path.read_bytes()).hexdigest()=="167349ed991b994af6e2c496dfa2bc105719ac1c60109799b9989b01a4082fb8"
+            else:
+                assert path.suffix in (".ps1",".cmd",".py",".json",".md") or path.name=="COPYING", name
+        for name,path in notices().items():
+            assert release.read(name)==path.read_bytes(), name
+        assert release.read("COPYING").startswith(b"MIT License")
+        assert release.read("AssetTools/COPYING")==release.read("COPYING")
         release.extractall(dist)
     # Execute the shipping Unpack method, without showing the GUI or loading a game.
     src = folder / "ExtractTest.cs"
@@ -107,7 +114,7 @@ class ExtractTest {
     subprocess.run([str(CSC),"/nologo","/codepage:65001","/reference:System.Windows.Forms.dll","/reference:System.Drawing.dll","/out:"+str(exe),str(src)],check=True)
     subprocess.run([str(exe),str(pkg),str(dist/"Setup.exe"),VERSION],check=True)
     assert not (pkg/"compact.json").exists()
-    media = {".gpart",".gjaw",".gcollar",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
+    media = {".gface",".gpart",".gjaw",".gcollar",".wav",".png",".bank",".pak",".ucas",".utoc",".mp3",".ogg",".gva",".uasset",".uexp"}
     assert not any(p.suffix.lower() in media for p in pkg.rglob("*"))
     assert not (pkg/"app/UEVR").exists() and not (pkg/"runtime/game/G1R/Content").exists()
     assert not list(pkg.rglob("UEVRBackend.dll")) and not list(pkg.rglob("UEVRInjector.exe"))
@@ -171,13 +178,31 @@ assert bool(changed.rows)==(sys.argv[2]=='first')
     for row in rows:
         if "group" in row:
             assert hashlib.sha256((roots[row["group"]]/row["target"]).read_bytes()).hexdigest()==row["sha256"]
+    assert json.loads((game/"G1R/Mods/GothicVRBridge/GothicMod.json").read_bytes())["modVersion"]==VERSION
     assert (roots["saved"]/"Mods.ini").read_text().splitlines()==["[Mods]","GothicVRBridge=1"]
     assert {p.name for p in (game/"G1R/Mods").iterdir()}=={"GothicVRBridge"}
-    assert len(list((game/"G1R/Content/GothicVRLuteCache").glob("*.wav")))==4
+    from setup_core import REMAKE_LUTE_SHA256, STEMS
+    remake_lutes = VERSION not in ("0.3.330", "0.3.359", "0.3.374")
+    assert (manifest.get("remake_lute_catalog") == 1) == remake_lutes
+    assert ("GothicVRLuteCache" not in manifest["groups"]) == remake_lutes
+    stems = REMAKE_LUTE_SHA256 if remake_lutes else STEMS
+    cache = game/"G1R/Content/GothicVRLuteCache"
+    assert {p.stem for p in cache.glob("*.wav")} == set(stems)
+    marker = json.loads((roots["profile"]/"data/gothic_vr_lute_cache.json").read_bytes())
+    assert [row["name"] for row in marker["tracks"]] == list(stems)
+    for track in marker["tracks"]:
+        fingerprint = hashlib.sha256((cache/(track["name"]+".wav")).read_bytes()).hexdigest()
+        assert fingerprint == track["sha256"].lower()
+        if remake_lutes:
+            assert fingerprint == REMAKE_LUTE_SHA256[track["name"]]
     parts = game/"G1R/Content/GothicVRPreparedParts"
     assert not parts.exists() and not (game/"G1R/Content/GothicVRHandAudio").exists()
     assert json.loads((roots["profile"]/"data/gothic_vr_understood.json").read_bytes())["clips"] == []
-    assert json.loads((roots["profile"]/"data/gothic_vr_lute_repertoire.json").read_bytes())["tracks"] == {}
+    extras = roots["profile"]/"data/gothic_vr_lute_repertoire.json"
+    if remake_lutes:
+        assert not extras.exists()
+    else:
+        assert json.loads(extras.read_bytes())["tracks"] == {}
     for f in (MOD/"native/GothicVRBridge/Script").glob("*.as"):
         assert (game/"G1R/Mods/GothicVRBridge/Script"/f.name).read_bytes()==f.read_bytes()
     scripts=list((roots["profile"]/"scripts").glob("*.lua"))
@@ -202,6 +227,8 @@ assert bool(changed.rows)==(sys.argv[2]=='first')
     assert (roots["app"]/"docs/licenses/OpenVR.txt").read_bytes() == (MOD/"native/FingerInput/LICENSE-OpenVR.txt").read_bytes()
     for name in ("COPYING", "THIRD_PARTY.md"):
         assert (roots["app"]/"docs"/name).read_bytes() == (HERE/"github"/name).read_bytes()
+    for name, path in notices().items():
+        assert (roots["app"]/"docs"/name).read_bytes() == path.read_bytes(), name
     stereo = (roots["profile"]/"config.txt").read_text().splitlines()
     assert all(s in stereo for s in ("VR_NativeStereoFix=true", "VR_NativeStereoFixSamePass=true", "VR_RenderingMethod=0"))
     dotnet = roots["app"]/"dotnet"
@@ -258,9 +285,11 @@ class LauncherCheck {
         for group, files in manifest["groups"].items():
             path = content/group
             if group=="Paks/~mods" and not path.is_dir(): path=content/"wind"
+            if group=="GothicVREasels" and not path.is_dir(): path=content/"Paks/~mods"
+            destination = "Paks/~mods" if group=="GothicVREasels" else group
             for name, digest in files.items():
                 if (path/name).is_file():
-                    assert hashlib.sha256((game/"G1R/Content"/group/name).read_bytes()).hexdigest()==digest
+                    assert hashlib.sha256((game/"G1R/Content"/destination/name).read_bytes()).hexdigest()==digest
         install("repeat")
     # Upgrade an actual previous public install and protect the player's preferences.
     old_dist=folder/"old-dist"
@@ -275,11 +304,12 @@ class LauncherCheck {
         trusted = {r["file"]:r for r in json.loads(original_setup.read("files.json")) if vendor_row(r["file"])}
         assert digest(json.dumps(trusted,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()) == VENDOR_MANIFEST_HASH
         old_version = original_setup.read("release.txt").decode("ascii")
-        assert old_version in ("0.3.330", "0.3.359", VERSION)
+        assert old_version in ("0.3.330", "0.3.359", "0.3.374", VERSION)
     if old_version == VERSION:
         previous=pkg
     else:
-        old_hash={"0.3.330":"570f70d86e00df0d35cf36e1bcdf3e941e15d270cc3fa8576706cb41ae7ead4a",
+        old_hash={"0.3.374":"4141d3ddc8f94923ff62b85b1e0e36016d04d540f7cf7d5c50e0c0be8d461119",
+                  "0.3.330":"570f70d86e00df0d35cf36e1bcdf3e941e15d270cc3fa8576706cb41ae7ead4a",
                   "0.3.359":"96c5234b2f40a3e2ed5b0ef4a7ecaa6eb430553bfa352c658562adb512c9bb01"}
         with donor.open("rb") as stream:
             assert hashlib.file_digest(stream,"sha256").hexdigest()==old_hash[old_version], "Unverified previous setup"
@@ -322,10 +352,11 @@ class LauncherCheck {
     assert cfg.read_bytes()==before.replace(b"VR_NativeStereoFix=false",b"VR_NativeStereoFix=true")
     assert not (profile/"scripts/gothic_hero_bench.lua").exists()
     assert all(f.read_bytes()==body for f,body in protected.items())
+    assert (upgraded["app"]/"docs/COPYING").read_bytes()==notices()["COPYING"].read_bytes()
     assert (upgraded["app"]/"GothicVR.exe").read_bytes()==launcher.read_bytes()
     assert (profile/"plugins/GothicVRFingerInput.dll").read_bytes()==(MOD/"plugins/GothicVRFingerInput.dll").read_bytes()
     install("repeat",pkg,upgraded)
-    print(f"PASS: thin shipping EXE, official UEVR integrity, clean install with four tracks from the game, customized {old_version} upgrade and repeat installs, {len(scripts)} compiled Lua modules, corrupt asset rejection, optional local import tested={bool(assets)}, silent Setup, both runtimes, XInput readiness, five languages and preserved calibration, bindings and scale.")
+    print(f"PASS: thin shipping EXE, official UEVR integrity, clean install with {len(stems)} tracks from the game, customized {old_version} upgrade and repeat installs, {len(scripts)} compiled Lua modules, corrupt asset rejection, optional local import tested={bool(assets)}, silent Setup, both runtimes, XInput readiness, five languages and preserved calibration, bindings and scale.")
 
 
 if __name__=="__main__":

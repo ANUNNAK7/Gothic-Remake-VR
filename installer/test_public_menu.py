@@ -51,10 +51,10 @@ def start(profile="nil", with_font=False, language="en"):
             push_font=function() pushes=pushes+1 end,pop_font=function() pushes=pushes-1 end,
             checkbox=control,slider_float=control,button=function(name) return control(name,false) end}
         cb={on_draw_ui=function(draw) assert(draw_ui==nil);draw_ui=draw end}
-        vr={recenter_view=function() centers=centers+1 end}
+        vr={is_runtime_ready=function()return state.runtime_ready end,is_hmd_active=function()return state.hmd_active end,recenter_view=function() centers=centers+1 end}
         vr_enabled=function() return cfg.enabled end; requested=false
     """)
-    for module in ("gothic_ui_strings","gothic_overlay_strings","gothic_i18n","gothic_vr_settings", "gothic_pause_vr"):
+    for module in ("gothic_ui_strings","gothic_overlay_strings","gothic_i18n","gothic_vr_settings", "gothic_reach_calibration", "gothic_pause_vr"):
         lua.globals().module_name=module
         lua.globals().module_text=transformed(module+'.lua')
         lua.execute("package.preload[module_name]=assert(load(module_text))")
@@ -115,7 +115,7 @@ class PublicMenu(unittest.TestCase):
             draw_ui();assert(not seen['Recenter view'])
             state.runtime_ready=true;state.hmd_active=true
             inputs['Eye height offset, cm']=34;inputs['Head turn before body follows, degrees']=58
-            inputs['Show FPS']=false;inputs['Recenter view']=true;inputs['Next profile']=true;draw_ui()
+            inputs['Performance metrics']=false;inputs['Recenter view']=true;inputs['Next profile']=true;draw_ui()
             assert(requested and centers==1 and stored.height==34 and stored.body_turn_limit==58)
             assert(writes==1 and not wheel.perf.enabled and stored.public_show_fps==false and stored.hx==-83.25)
             inputs['Raise 1 cm']=true;draw_ui();assert(stored.height==35)
