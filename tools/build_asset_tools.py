@@ -17,7 +17,7 @@ def player_asset_files(root, version):
     tools = Path(root) / ("GothicVR-" + version) / "tools"
     docs = Path(root) / "installer/github"
     files = {name: tools / name for name in MEMBERS}
-    for lang in ("", ".ru", ".de", ".pl", ".es"):
+    for lang in ("", ".ru", ".de", ".pl", ".es", ".fr", ".it", ".pt-BR", ".zh-CN", ".ja"):
         files["README" + lang + ".md"] = docs / ("AssetTools" + lang + ".md")
     files.update({name: docs / name for name in ("COPYING", "THIRD_PARTY.md")})
     for path in files.values():

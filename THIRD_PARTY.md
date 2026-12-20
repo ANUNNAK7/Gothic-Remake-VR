@@ -1,10 +1,10 @@
-# GothicVR 0.3.4 · Component licenses
+# GothicVR 0.3.500 · Component licenses
 
 Anunnak & Codex · Copyright (c) 2026 Anunnak
 
-[MIT License](COPYING) · [GothicVR-0.3.4-Source.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.4/GothicVR-0.3.4-Source.zip)
+[MIT License](COPYING) · [GothicVR-0.3.500-Source.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip)
 
-This notice covers version 0.3.4. Earlier releases keep their original license terms.
+This notice covers version 0.3.500. Earlier releases keep their original license terms.
 
 **EN** — This edition’s original mod, launcher, installer, test and build code is licensed under MIT. Third-party components retain their own notices.
 
@@ -15,6 +15,16 @@ This notice covers version 0.3.4. Earlier releases keep their original license t
 **PL** — Autorski kod moda, programu uruchamiającego i instalatora w tym wydaniu jest dostępny na licencji MIT. Komponenty zewnętrzne zachowują własne licencje.
 
 **ES** — El código propio del mod, el lanzador y el instalador de esta edición se distribuye bajo la licencia MIT. Los componentes de terceros conservan sus propias licencias.
+
+**FR** — Le code original de cette version est distribué sous licence MIT. Les composants tiers conservent leurs licences respectives.
+
+**IT** — Il codice originale di questa versione è distribuito con licenza MIT. I componenti di terze parti mantengono le proprie licenze.
+
+**PT-BR** — O código original desta versão é distribuído sob a licença MIT. Os componentes de terceiros mantêm suas respectivas licenças.
+
+**ZH-CN** — 本版本的原创代码采用 MIT 许可证。第三方组件沿用各自的许可证。
+
+**JA** — このリリース独自のコードには MIT ライセンスが適用されます。外部コンポーネントにはそれぞれのライセンスが適用されます。
 
 | Component / Компонент | Attribution and terms / Авторство и условия |
 | --- | --- |

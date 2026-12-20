@@ -1,58 +1,111 @@
-# Gothic Remake VR 0.3.4 · Sterowanie Quest
+# Gothic Remake VR 0.3.500 · Sterowanie na goglach Quest
 
-[English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md)
+[English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · **Polski** · [Español](Controls.es.md) · [Français](Controls.fr.md) · [Italiano](Controls.it.md) · [Português (Brasil)](Controls.pt-BR.md) · [简体中文](Controls.zh-CN.md) · [日本語](Controls.ja.md)
 
-[Instalacja](Install.pl.md) · [Poradnik gracza](README.pl.md)
+[Instalacja i aktualizacja](Install.pl.md) · [Poradnik gracza](README.pl.md)
 
-## Ustawienia VR, malowanie i interakcje
+## Przyciski Touch Plus
 
-W menu głównym lub podczas pauzy naciśnij **R3**. Wybierz grę na stojąco lub siedząco. Uruchom automatyczną kalibrację przyciskiem **A**, patrz przed siebie i przez sekundę trzymaj ręce rozłożone na wysokości barków. Gra zapisze oszacowaną długość każdej ręki. Przed zakończeniem możesz anulować przyciskiem **X**. Każdy tryb ma osobną wysokość oczu. Siedząc, wychyl prawy drążek w dół, żeby kucnąć i sięgnąć podłogi. Powtórz, aby wstać. To samo menu zawiera statystyki wydajności i profile grafiki.
+**A** i **B** są na prawym kontrolerze, **X** i **Y** na lewym. **Spust** jest z przodu, pod palcem wskazującym. **Chwyt** oznacza boczny przycisk pod palcem środkowym. **R3** to wciśnięcie prawego drążka do środka. Obie ręce działają w OpenXR i OpenVR (SteamVR). Kiedy masz pustą prawą dłoń, połóż palec wskazujący na spuście i powoli go wciskaj, by zginać palec. OpenXR odczytuje położenie spustu, a SteamVR przekazuje zgięcie palców z obsługiwanych kontrolerów.
 
-Przy sztaludze prawy spust przełącza trzy grubości pędzla i gąbkę. Jedna końcówka miesza farby, druga je ściera. Drewniana paleta zachowuje pola kolorów. Książki reagują na dotyk, a pojedyncze rysunki pojawiają się na kartce. Przy wolnym małym stołku przytrzymaj **A**, przypisz mu pole i ustaw go z koła **B**. Zarezerwowane stołki zostają na miejscu.
+## Wybór schematu
 
-A i B są na prawym kontrolerze, X i Y na lewym. **Spust** naciskasz palcem wskazującym, boczny **chwyt** środkowym. Kliknięcie drążka oznacza wciśnięcie go do środka. Obie ręce działają w OpenXR i OpenVR. Kiedy prawa dłoń jest pusta, powolne wciskanie spustu zgina palec wskazujący. OpenVR wykorzystuje także dane o zgięciu palców udostępniane przez kontroler.
+Domyślnie działa **2 · Akrobatyka**. W menu głównym lub na pauzie wciśnij **R3**, by otworzyć **Ustawienia VR**. Prawym drążkiem wybierz **Schemat sterowania** i naciśnij **A**. Gra zapamięta zmianę.
 
-## Ruch i podnoszenie
+| Podczas eksploracji | 2 · Akrobatyka | 1 · Klasyczny |
+|---|---|---|
+| Ekwipunek | **Y**, torba u góry | **X** |
+| Pauza, zapis, wczytywanie i wyjście | **Y**, menu na dole po prawej | **Y** z wolnymi rękami |
+| Papierowa mapa | **Y**, mapa na dole po lewej | Środek koła **B** |
+| Wybór broni lub przedmiotu | Koło **B** przy prawej dłoni | Koło **B** przy prawej dłoni |
+| Dobycie i schowanie broni | **X** | Dobądź z koła **B**, schowaj przez **R3** |
+| Sprint | Dwa pełne wychylenia lewego drążka | Bez tego gestu |
+| Przewrót | Kierunek i podwójny lewy chwyt | Bez tego gestu |
 
-- Lewy drążek porusza bohaterem. Wychyl go mocniej, żeby biec. Prawy drążek w bok obraca, w górę skacze, w dół włącza skradanie. Podczas wspinaczki chwytaj powierzchnię bocznym przyciskiem, podciągaj się i zmieniaj ręce. Prawy drążek w górę pozwala odbić się od uchwytu. W wodzie odpychaj ją otwartymi dłońmi do tyłu, w dół lub w górę, żeby płynąć przed siebie, wynurzać się lub nurkować.
-- Spójrz na obiekt lub osobę i poczekaj na nazwę. **A** podnosi, otwiera, rozpoczyna rozmowę, pozwala usiąść lub użyć stanowiska. Czerwona nazwa oznacza cudzą własność. Taki przedmiot bierze się fizycznym chwytem. Świadek może rozpoznać kradzież już w chwili chwycenia.
-- Przytrzymaj chwyt przy luźnym przedmiocie. Puść, aby go upuścić, albo wykonaj zamach i puść, aby rzucić. Wolną dłonią możesz go złapać w locie. Puść przy piersi lub nad ramieniem, aby schować do torby. Sakiewkę u pasa opróżnia się w ten sam sposób. Puszczona gdzie indziej wraca na pas. Oprzyj wolną dłoń o ścianę i przesuń kontroler w bok, aby się po niej ślizgać. Cofnij rękę, żeby ją uwolnić.
+**Wybór z koła.** Unieś lewy nadgarstek i naciśnij **Y**, żeby otworzyć lewe koło, albo unieś prawy i naciśnij **B**. Zbliż dowolną wolną dłoń do ikony. Gdy pole się podświetli, wciśnij przycisk chwytu tej samej ręki. Bohater dobywa broni lub bierze zwykły przedmiot do ręki, a koło się zamyka. Puste pole niczego nie wydaje. Ponowne naciśnięcie przycisku koła zamyka je bez wyboru. W Akrobatyce możesz też przejść z lewego koła do prawego przez **B**. W otwartym menu **X** służy do powrotu.
 
-## Koło B, pochodnia i mapa
+## Chód, bieg i sprint
 
-**B** otwiera koło przy prawym nadgarstku. Zbliż dowolną dłoń do podświetlonego pola i naciśnij jej chwyt. Broń zostanie dobyta, a zwykły przedmiot trafi do dłoni. **B** zamyka koło. Kliknij prawy drążek, aby schować broń.
+- **Lewy drążek** wyznacza ruch względem kierunku patrzenia. Możesz iść w bok, w tył i po skosie. W Akrobatyce wychylenie powyżej 15% zaczyna chód, a od 64% bieg. Zejdź poniżej 54%, by wrócić do chodu.
+- **Sprint.** Dwa razy w ciągu 0,36 s wychyl lewy drążek do oporu w tę samą stronę. Za każdym razem osiągnij co najmniej 92%. Między wychyleniami wróć w okolice środka, najwyżej do 30%. Drugie wychylenie przytrzymaj. Zejście poniżej 78% kończy sprint.
+- **Prawy drążek** w lewo i prawo obraca postać, w górę wywołuje skok, a w dół przełącza między skradaniem w kucki a staniem. Możesz niezależnie rozglądać się głową.
+- **Po podniesieniu przedmiotu, przeszukaniu ciała lub zamknięciu skrzyni** trzymaj wychylony lewy drążek. Gdy tylko gra pozwoli na ruch, bohater ruszy w aktualnym kierunku. Puść drążek, jeśli chcesz pozostać na miejscu. Po zamknięciu dialogu, ekwipunku, dużej mapy lub pauzy najpierw wróć drążkiem do środka, a potem wychyl go ponownie. Chroni to przed przypadkowym krokiem.
+- **Wspinaczka.** Przyłóż rękę do powierzchni, na którą można się wspiąć, przytrzymaj chwyt i podciągnij się. Zmieniaj ręce. Wychyl prawy drążek w górę, trzymając się, żeby odskoczyć od chwytu.
+- **Pływanie.** Otwartymi dłońmi zagarniaj wodę w tył, żeby płynąć przed siebie. Pchaj ją w dół, żeby wypłynąć, lub w górę, żeby zanurkować.
 
-Mając wolną lewą dłoń, chwyć środek koła. Mapa wskazuje twoje położenie i kierunek. Obszar i podpisy zależą od posiadanej mapy. Dotknij papieru prawym palcem wskazującym i naciśnij prawy chwyt, aby postawić znacznik. Przy wolnej prawej dłoni prawy spust lub kliknięcie prawego drążka wyjmuje i chowa ołówek. Wybierz końcówką jedną z sześciu próbek przy prawej krawędzi. Rysuj po papierze, podnieś ołówek, aby zakończyć kreskę, i odwróć go, aby wymazać. Lewy chwyt składa mapę. Każda mapa ma własny rysunek w zapisie Gothic, również przy szybkim i automatycznym zapisie z otwartą mapą.
+## Jak wykonać przewrót
 
-Chwyć pochodnię w kole. Podnosząc inne rzeczy za pomocą **A**, nadal ją trzymasz. Wypuść pochodnię z dala od piersi i ramion. Na suchej ziemi dalej płonie, w wodzie i błocie gaśnie. Jeśli masz kolejne, możesz ponownie sięgnąć do pola. Jedzenie, napój lub skręta przytrzymaj przez chwilę przy ustach. Odpowiednie przedmioty z koła w prawej ręce można też używać prawym spustem.
+1. Naucz się akrobatyki u nauczyciela w grze. Wybierz **2 · Akrobatyka** i zwolnij lewą dłoń.
+2. Wychyl lewy drążek co najmniej o 30% w wybranym kierunku. **Dwa razy w ciągu 0,30 s** naciśnij boczny **przycisk chwytu na lewym kontrolerze**. Pomiędzy naciśnięciami całkowicie go puść. O kierunku przewrotu decydują spojrzenie i położenie drążka przy drugim naciśnięciu. Możesz przetoczyć się również po skosie.
+3. Domyślnie **Kamera przewrotu (eksperymentalna)** obraca widok wraz z głową bohatera. Jeśli wolisz poziomy horyzont, wyłącz tę opcję w ustawieniach VR. Nadal możesz wykonywać przewroty.
 
-## Torba, łupy i handel
+Bez umiejętności lub kierunku postać nie wykona przewrotu. Pierwsze naciśnięcie chwytu od razu łapie przedmiot. Jeśli coś złapiesz i puścisz, ponowne chwycenie nie wywoła przewrotu. Przy wybieraniu z koła i obsłudze kuszy chwyt zachowuje swoje zwykłe działanie.
 
-- **X** otwiera ekwipunek. Celuj prawym kontrolerem i wybieraj prawym spustem. Nad listą prawy drążek przewija pozycje. We własnej torbie **A** używa wybranego przedmiotu, **B** wyrzuca jedną sztukę, jeśli gra na to pozwala. Przedmioty chronione zostają w torbie. **X** cofa. Wskaźnik działa również w dzienniku, statystykach i na dużej mapie. Na dużej mapie **B** stawia znacznik.
-- Aby przypisać szybkie pole, kliknij przedmiot prawym spustem, puść go i kliknij pole docelowe. Gdy pasek jest zamknięty, wskaż przedmiot i przytrzymaj lewy spust. Można zastąpić zajęte pole również przy pełnych ośmiu miejscach. Cały poprzedni stos wraca do torby, a pozostałe siedem przypisań zostaje. W oknie wyboru pola lub ilości działają przyciski tego okna.
-- Podczas przeszukiwania wybieraj prawym drążkiem, bierz i potwierdzaj przyciskiem **A**. Przy pytaniu o ilość puść **A** i naciśnij ponownie. **X** lub **B** cofa. Podczas handlu możesz też wskazać towar promieniem i wybrać go prawym spustem. Drążek nawiguje, **A** zatwierdza, **X** cofa.
-- W rozmowie i podczas nauki używaj prawego drążka i **A**. Lewy spust odtwarza krótką odpowiedź bohatera, jeśli masz odpowiednie nagranie. W pauzie, zapisie, wczytywaniu i na ekranie śmierci wybieraj prawym drążkiem i potwierdzaj **A**. **X** wraca tam, gdzie ekran na to pozwala.
+## Dłonie, przedmioty i jedzenie
 
-## Walka
+Spójrz na pobliski przedmiot, postać lub stanowisko i poczekaj na nazwę. **A** pozwala podnieść, porozmawiać, otworzyć, usiąść lub użyć. Czerwona nazwa oznacza cudzą własność. **A** jej nie zabierze. Świadek może uznać za kradzież już samo chwycenie przedmiotu, zanim trafi do torby.
 
-Poruszaj bronią, by ciąć lub pchnąć. Przy broni dwuręcznej możesz trzymać rękojeść również lewym chwytem. Zastaw się bronią na drodze ostrza; dobry moment pozwala sparować cios. Dłonie i przedramiona blokują pięści, a przy sile powyżej 100 mogą blokować także ataki zwierząt. Pchaj otwartą dłonią, chwytaj kończynę lub uderzaj pięścią. Druga dłoń pomaga przytrzymać i rzucić. Podniesienie żywego przeciwnika zależy od jego stanu i porównania siły. Wariant siłowy wymaga co najmniej 100 siły. Kolejne trafienia mogą dobić nieprzytomnego. Odłączane części modeli wymagają przygotowanych zasobów.
+- **Noszenie, rzucanie i łapanie.** Przytrzymaj chwyt obok luźnego przedmiotu. Puść go, żeby odłożyć przedmiot, lub zwolnij chwyt w ruchu, żeby rzucić. Na rzut wpływają siła bohatera i właściwości przedmiotu. Aby go złapać w locie, wciśnij chwyt wolną dłonią w jego pobliżu. Puść przy piersi lub nad ramieniem, by schować do torby.
+- **Dotyk.** Oprzyj otwartą dłoń o ścianę i przesuń kontroler równolegle, by dłoń przesunęła się po ścianie. Cofnij rękę, żeby ją oderwać. Palce uginają się przy kontakcie z powierzchnią.
+- **Sakiewki.** Chwyć sakiewkę przy pasie i wykonaj ruch chowania do torby. Żywa postać może cię zauważyć. Tak samo możesz opróżnić sakiewkę pozostawioną przy ciele. Jeśli puścisz ją gdzie indziej, wróci do pasa.
+- **Jedzenie, picie i palenie.** Dowolną ręką przyłóż przedmiot na chwilę do ust. Jedzenie ze stołu wystarczy raz podnieść do ust. Przed rozpoczęciem jedzenia możesz je odłożyć. Trzymaj chwyt, żeby widzieć przedmiot w czasie kęsa. Gdy gra rozpoczęła już jedzenie, puszczenie chwytu usuwa przedmiot z dłoni bez tworzenia dodatkowej porcji. Odpowiednich zapasów wyjętych prawą ręką z koła **B** możesz też użyć prawym spustem. Po wypaleniu papierosa może pojawić się następny, jeśli pozostał w tym samym polu.
+- **Pochodnie.** Wyjmij pochodnię z koła **B**. Nadal możesz używać **A**. Płonącą końcówką dotknij miejsca, które da się zapalić. Puść chwyt z dala od piersi i ramion, żeby upuścić pochodnię lub nią rzucić. Na suchym gruncie pali się dalej, w błocie lub wodzie gaśnie. Jeśli masz zapas, z tego samego pola wyjmiesz następną.
 
-**Łuk:** trzymaj go w lewej dłoni. Sięgnij za prawe ramię, przytrzymaj prawy spust, weź strzałę, przyłóż ją do cięciwy i naciągnij. Puść spust, aby strzelić. **Kusza:** trzymaj ją po prawej. Zza lewego ramienia weź bełt lewym spustem. Przyłóż go z przodu prowadnicy i pociągnij w tył do zatrzaśnięcia. Puść lewy spust, wyceluj i naciśnij prawy. Lewy chwyt podpiera kolbę. Potrzebujesz odpowiedniej amunicji. Wyszkolenie wpływa na naciąg; wyraźny ruch w bok odczepia strzałę lub bełt. Przy magii wyposaż runę albo zwój, wyceluj znacznikiem gogli i użyj prawego spustu. Pocisk wylatuje z dłoni.
+## Ekwipunek, łupy i menu
 
-## Gotowanie, alchemia, muzyka i odpoczynek
+| Ekran | Obsługa |
+|---|---|
+| Ekwipunek | Otwórz torbę zgodnie z tabelą na początku. Wskaż przedmiot prawą ręką i wybierz prawym spustem. Nad listą przewijaj prawym drążkiem w górę i w dół. **A** używa przedmiotu, **B** upuszcza jedną sztukę, jeśli wolno. Przedmioty związane z zadaniami zachowują ograniczenia. Okno wyboru pola lub ilości ma pierwszeństwo. **X** wraca lub zamyka. |
+| Szybki dostęp | Kliknij przedmiot prawym spustem, puść spust i kliknij wybrane pole. Jeśli paska nie widać, wskaż przedmiot i przytrzymaj lewy spust. Możesz zastąpić dowolne z ośmiu zajętych pól. Poprzedni stos wróci do torby, a pozostałe przypisania się nie zmienią. |
+| Dziennik, postać i duża mapa | Wskazuj zakładki prawą ręką. Na dużej mapie **B** stawia znacznik, **X** wraca. |
+| Łupy i handel | Nawiguj prawym drążkiem, zabieraj lub zatwierdzaj przez **A**. Gdy otworzy się wybór ilości, puść **A** i naciśnij ponownie. **X** wraca. **B** również zamyka okno łupów. W handlu możesz też wskazać przedmiot i wybrać go prawym spustem. |
+| Rozmowa i nauka | Prawy drążek w górę i w dół wybiera odpowiedź, **A** zatwierdza. Lewy spust odtwarza krótkie potwierdzenie bohatera, jeśli masz odpowiednie pliki głosowe. W czasie rozmowy można chwytać i korzystać ze zwykłych przedmiotów z koła **B**. |
+| Pauza, zapis, wczytywanie i śmierć | Prawym drążkiem w górę lub w dół wybierz wiersz, na boki wybieraj opcje poziome. **A** potwierdza. **X** wraca tam, gdzie jest taka możliwość. |
+| Odpoczynek i zamki | Na ławce lub krześle **A** pozwala wstać, **Y** otwiera czekanie. Ustaw czas prawym drążkiem i zatwierdź przez **A**. Z koła **B** możesz wyjąć zapasy lub lutnię. Podczas otwierania zamka prawy drążek na boki wybiera zapadkę, a w pionie nią porusza. |
 
-- Spójrz na patelnię, kocioł lub stół alchemiczny i naciśnij **A**. Panel u góry po lewej pokazuje przepisy, a pod spodem wymagane składniki zaznaczonej pozycji i posiadane ilości. Prawy drążek góra/dół wybiera przepis, lewo/prawo zmienia dostępną ilość. **Przytrzymaj A przez około pół sekundy**, aby przygotować porcję. Puść przed kolejną. **X** kończy pracę. Podczas pracy koło B jest wyłączone. Poruszaj patelnią nad ogniem. Mieszaj w kotle lewą dłonią, prawym chwytem możesz podeprzeć trzonek. Przy alchemii poruszaj naczyniem lewą ręką; łyżka pojawia się w prawej, gdy wymaga jej przepis.
-- Krótkie **A** przy wolnej fajce wodnej zaczyna palenie. Przybliż ustnik prawą ręką do ust, po zaciągnięciu odsuń. Krótkie **A** przy wolnym śpiworze pozwala się położyć. Gdy widzisz polecenie podniesienia, **przytrzymaj A ok. 0,65 s**, aby zabrać fajkę lub śpiwór. Przypisz je do szybkiego pola i chwyć to pole w kole B, żeby rozstawić przedmiot na wolnym podłożu przed bohaterem.
-- Podnieś lutnię albo przypisz ją w torbie do pola i wyjmij z koła. Lewą ręką przytrzymaj gryf, prawą przesuwaj po strunach. Słuchacze mogą zareagować, a muzyka tła przycichnie.
-- Na ławce **B** daje dostęp do mapy, lutni lub prowiantu. **A** pozwala wstać, **Y** otwiera czekanie. Ustaw czas prawym drążkiem i potwierdź **A**. Przy otwieraniu zamka ruch w bok wybiera zapadkę, a ruch w pionie nią porusza.
+## Mapa, książki i malowanie
 
-## Ustawienia VR
+**Papierowa mapa.** Zwolnij lewą dłoń i wybierz mapę z odpowiedniego koła. Arkusz pokazuje położenie, kierunek i nazwy właściwe danej mapie. Schowaj ołówek, dotknij papieru prawym palcem wskazującym i wciśnij prawy chwyt, żeby przypiąć znacznik. Lewy chwyt składa mapę lub chowa dokument.
 
-Po wyjściu z pozostałych okien naciśnij **Y**, a potem kliknij prawy drążek. Ruch pionowy wybiera opcję, poziomy zmienia wartość. **A** wykonuje akcję, **X** wraca do pauzy. Wysokość oczu podana jest w centymetrach; przed kalibracją ciała widać jedynie poprawkę. Wycentrowanie ustawia kierunek do przodu. Reset przywraca fabryczne poprawki oczu, rąk i broni oraz próg obrotu tułowia. Na PC otwórz **Insert → LuaLoader → Script UI**. [Pomoc](README.pl.md).
+**Książki i kartki.** Użyj **A** na książce, przepisie lub notatce w torbie. Pojedynczy rysunek otworzy się na kartce. Schowaj ołówek, złap zewnętrzny brzeg prawym chwytem i przesuń rękę w stronę grzbietu. Od prawej krawędzi przejdziesz dalej, od lewej cofniesz się. Puść chwyt po każdej stronie.
 
-## Dodatkowe sytuacje w grze
+**Ołówek.** Gdy prawa dłoń jest wolna, prawy spust albo **R3** wyciąga i chowa ołówek. Dotknij czubkiem jednej z sześciu próbek po prawej stronie. Do wyboru masz czerwony, niebieski, zielony, biały, czarny i żółty. Rysuj po papierze, podnieś ołówek, żeby zakończyć kreskę, lub odwróć go i ścieraj drugim końcem. Zapis gry zachowuje rysunki osobno dla każdej mapy i strony, również przy szybkich i automatycznych zapisach z otwartą mapą.
 
-- Udany blok daje krótki impuls w dłoni z bronią. Przy uchwycie oburącz druga dłoń otrzymuje słabszy impuls. Zapalaj obsługiwane paleniska dotknięciem końca płonącej pochodni. Mocne cięcie może ścinać trawę tam, gdzie pozwala na to gra.
-- Nieprzytomnego człowieka można dobić siedmioma zaliczonymi ciosami pięścią. Leżącego przeciwnika może dobić również strzała lub bełt. Przy pełnym naciągu łuk zadaje zwykłe obrażenia gry; bełt w VR zachowuje premię 20%. Odłączoną część modelu można podnieść chwytem, a cięcie martwego ciała daje efekt wizualny.
-- Przy magii łańcuch błyskawic wybiera cel blisko celownika, a zaklęcia obszarowe zachowują swój obszar działania. Podczas rozmowy i na siedząco, poza menu stanowiska, można używać chwytów i koła B do zwykłych przedmiotów. Bohater może jeść, pić i palić bez wstawania z ławki.
-- W ustawieniach VR możesz zmienić próg obrotu tułowia, oświetlenie odległych ognisk i licznik FPS. Jeden ruch drążkiem zmienia wysokość oczu o 1 cm. Gdy kursor stanie, uruchom go ponownie z **Script UI**, poczekaj na gotowość, zamknij nakładkę klawiszem **Insert** i kliknij okno Gothic.
+**Sztalugi.** Z wolnymi rękami spójrz na płótno i naciśnij **A**. Prawy spust przełącza kolejno pędzel średni, szeroki, cienki i dwustronną gąbkę. Nacisk zmienia ślad pędzla. Złoty koniec gąbki rozciera i miesza farby, turkusowy ściera. Dotknij pędzlem jednego z 18 pigmentów na drewnianej palecie, a potem pola mieszania. Dodawaj kolejne kolory, by uzyskać odpowiedni odcień. Możesz zachować pięć mieszanek. Naciśnij **A**, żeby skończyć i pozostawić obraz na sztalugach. Gdy przytrzymasz **A**, by je spakować, obraz trafi na osobny zwój. Po rozstawieniu sztalug dostaniesz czyste płótno.
+
+## Walka wręcz, blok i parowanie
+
+- **Broń biała.** Wykonaj cięcie lub pchnięcie. Broń dwuręczną możesz podtrzymać lewym chwytem na rękojeści lub drzewcu. Do bloku trzymaj ostrze na drodze ciosu. Do parowania wyjdź mieczem naprzeciw uderzeniu tuż przed kontaktem. Gra określa, które ataki da się sparować. Mocnym zamachem możesz też ścinać trawę w miejscach, które na to pozwalają.
+- **Szukaj odsłoniętych miejsc.** Przy zderzeniu ostrza odskakują od siebie z metalicznym brzękiem. Przeciwnik może przyjąć cios na miecz i odpowiedzieć, nawet jeśli wcześniej nie trzymał gardy. Wyszkoleni szermierze odpowiadają szybciej. Cofnij ostrze i skieruj kolejne uderzenie w odsłonięty bark, bok lub nogę. Ciągłe napieranie tym samym zamachem nie zadaje ponownie obrażeń.
+- **Pięści.** Pchaj otwartą dłonią, uderzaj zaciśniętą pięścią. Osłaniaj się przed pięściami dłońmi lub przedramionami. Możesz chwycić własny nadgarstek lub przedramię. Powyżej 100 punktów siły da się też blokować ataki zwierząt. Powtarzające się potrącenia mogą sprowokować postać.
+- **Podnoszenie.** Chwyć za tułów i podnieś. Po złapaniu za kończynę wyraźnie pociągnij. Możesz dołożyć drugą rękę, puścić jedną lub zwolnić chwyt w ruchu, żeby rzucić. Możliwość podniesienia żywego przeciwnika zależy od jego stanu i różnicy sił. Do podnoszenia siłą potrzeba co najmniej 100 punktów siły.
+- **Powalony przeciwnik.** Siedem celnych uderzeń pięścią dobija nieprzytomnego człowieka. Wolną ręką możesz go przytrzymać. Zadziała również strzała lub bełt. Przy odpowiednich opcjonalnych modelach silne cięcie przez obsługiwany staw może odciąć część ciała. Możesz ją podnieść lub przesunąć ostrzem. Cięcia zadane po śmierci są wyłącznie efektem wizualnym.
+
+## Łuk, kusza i magia
+
+**Łuk.** Trzymaj łuk w lewej ręce. Sięgnij prawą nad prawe ramię i przytrzymaj **prawy spust**, by wyjąć strzałę. Załóż ją na cięciwę, naciągnij i puść spust. Możesz to robić w marszu. Im pełniejszy naciąg, tym mocniejszy strzał. Przy pełnym naciągu osiągniesz zwykłe obrażenia z gry.
+
+Gdy strzała jest na cięciwie, a prawy spust pozostaje wciśnięty, barki podążają za kierunkiem wyznaczonym przez obie dłonie. Przy zmianie celu obróć obie ręce. Możesz lekko rozejrzeć się bez przesuwania rąk. Przy celowaniu niemal pionowo postać ustawia tułów zgodnie z kierunkiem gogli. Po zwolnieniu spustu wraca zwykły próg obrotu.
+
+**Kusza.** Trzymaj ją prawą ręką. Sięgnij nad lewe ramię i przytrzymaj **lewy spust**, żeby wyjąć bełt. Przyłóż go do przedniego końca górnej prowadnicy i pociągnij wzdłuż niej do zatrzaśnięcia. Puść lewy spust, wyceluj i strzel prawym. Lewym chwytem możesz podeprzeć łoże. Bełt w VR zachowuje premię 20% do obrażeń. Łuk i kusza wymagają odpowiedniej amunicji. Wyszkolenie wpływa na szybkość naciągania, a wyraźne pociągnięcie w bok przerywa naciąg.
+
+**Magia.** Wyposaż runę lub zwój, naprowadź celownik w goglach i naciśnij prawy spust. Pocisk wylatuje z dłoni. Łańcuch błyskawic szuka celu blisko celownika. Zaklęcia obszarowe zachowują własny zasięg.
+
+## Gotowanie, alchemia i obóz
+
+Spójrz na stanowisko i naciśnij **A**. Panel w lewym górnym rogu pokazuje składniki oraz dostępne i wymagane ilości. Prawym drążkiem w pionie wybierz przepis, a na boki ustaw ilość, jeśli jest taka możliwość. **Przytrzymaj A przez pół sekundy**, by przygotować jedną partię. Przed następną puść przycisk. **X** kończy pracę. W menu stanowiska koło **B** pozostaje wyłączone.
+
+- **Patelnia, kocioł i alchemia.** Poruszaj ręką trzymającą uchwyt patelni, żeby przenieść ją nad żar i przesuwać jedzenie. W kotle mieszaj chochlą w lewej ręce. Prawym chwytem możesz objąć trzonek. Przy alchemii poruszaj naczyniem w lewej ręce. Gdy przepis wymaga łyżki, pojawi się w prawej dłoni.
+- **Fajka wodna i posłanie.** Naciśnij krótko **A**, żeby użyć. Przyłóż ustnik prawą ręką do ust i chwilę poczekaj. Gdy bohater wypuści dym, odsuń ustnik przed kolejnym zaciągnięciem.
+- **Pakowanie i rozstawianie.** Gdy pojawi się podpowiedź zabrania przedmiotu, przytrzymaj **A** przez około 0,65 s. Możesz zabrać przenośną fajkę wodną, posłanie, patelnię, sztalugi lub mały wolny taboret. Przypisz przedmiot do pola szybkiego dostępu i chwyć je w kole **B**, żeby postawić przedmiot na wolnym miejscu przed bohaterem. Krzesła, ławki i taborety zajęte lub przypisane do konkretnej osoby zostają na miejscu.
+- **Lutnia.** Podnieś ją lub wybierz z przypisanego pola w kole **B**. Zostaw lewą dłoń wolną, by przytrzymać gryf, i przesuwaj prawą po strunach. Muzyka w tle przycichnie, a słuchacze mogą się odwrócić, klaskać lub wiwatować.
+
+## Ustawienia VR i przywracanie kursora
+
+W menu głównym lub na pauzie wciśnij **R3**. Prawym drążkiem w pionie wybierz wiersz, na boki zmień wartość. **A** uruchamia wybraną czynność, **X** wraca. Na komputerze ustawienia otworzysz też przez **Insert → LuaLoader → Script UI**.
+
+- W **Trybie gry** wybierz **Na stojąco** lub **Na siedząco**. Zaznacz **Autokalibracja rąk**, naciśnij **A**, popatrz przed siebie i przez sekundę trzymaj ręce rozłożone na boki na wysokości barków. Gra zapisze długość każdej ręki i wyśrodkuje widok. **X** przerywa pomiar. Długość ramion można skorygować co 0,5 cm, a wysokość oczu co 1 cm. Przy grze na siedząco ustaw **Wzrok w kucki na siedząco** w zakresie od 45 do 100 cm, by wygodnie sięgać do podłogi.
+- **Próg obrotu ciała** określa, jak daleko obrócisz głowę, zanim podąży za nią tułów. Zakres wynosi od 30° do 85°, domyślnie 30°. **Wyśrodkuj widok** ustawia kierunek patrzenia jako przód. **Zresetuj kalibrację** przywraca początkowe przesunięcia oczu, dłoni i broni oraz próg obrotu, po czym centruje widok w aktywnych goglach.
+- Możesz wyświetlić FPS, zmienić oświetlenie odległych ognisk i wybrać profil grafiki. **Optimizer + DLSS 58%** i **Optimizer + DLSS 50%** wymagają DLSS i stałej rozdzielczości. Dostępny jest także profil **VD / OFXR · 45 FPS**. Rozdzielczość SteamVR i Cheeky ustawia się osobno.
+
+Jeśli kursor w ekwipunku się zatrzyma, na komputerze otwórz **Insert → LuaLoader → Script UI**. Kliknij myszą **Uruchom ponownie kursor menu**. Po komunikacie **Kursor jest gotowy** zamknij nakładkę przez **Insert**, kliknij okno Gothic, otwórz ekwipunek zgodnie z wybranym schematem i ponownie użyj prawego spustu. Aby przeładować skrypty, wybierz **LuaLoader → Main → Reset scripts** i sprawdź opcję **Włącz GothicVR** w **Script UI**.

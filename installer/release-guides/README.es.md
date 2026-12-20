@@ -1,27 +1,35 @@
-# Gothic Remake VR 0.3.4
+# Gothic Remake VR 0.3.500 · Guía del jugador
 
-[English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md)
+[English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-**Ajustes de RV, pintura e interacción**
+**[Descargar para Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [Código fuente](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
 
-Pulsa **R3** en el menú principal o en pausa y elige jugar de pie o sentado. Inicia la calibración automática con **A**, mira al frente y extiende los brazos a la altura de los hombros durante un segundo. Se guardará una estimación de la longitud de cada brazo. Pulsa **X** para cancelar antes de terminar. Cada modo tiene su propio ajuste de altura. Si juegas sentado, mueve la palanca derecha hacia abajo para agacharte y alcanzar el suelo. Repite el gesto para levantarte. El menú incluye métricas y perfiles gráficos.
+[Instalación](Install.es.md) · [Controles](Controls.es.md)
 
-El menú de cocina muestra ingredientes, cantidades y progreso. Conservas el control de las manos junto a la sartén y el caldero. Se han mejorado el combate cuerpo a cuerpo, las caras y los dientes y se han reducido los cálculos repetidos de colisiones. El lanzador permite comprobar actualizaciones y abrir GitHub o Discord.
+Juega a **Gothic 1 Remake** en primera persona con el cuerpo, los brazos y las sombras del héroe. Levanta la espada para detener una estocada, tensa el arco con las manos o señala un objeto en la bolsa. También puedes trepar, nadar, cocinar, tocar el laúd, escribir en libros y pintar en un caballete.
 
-Gothic Remake VR adapta la edición de Steam al visor de PC. Ves el cuerpo, las manos, las mangas y las sombras del héroe. Quest 3 con Touch Plus funciona mediante OpenXR u OpenVR (SteamVR). Los menús siguen el **idioma del texto de Gothic**: español, inglés, ruso, alemán o polaco. El doblaje se elige aparte.
+[Descargar la versión para Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) · [Discord de la comunidad](https://discord.gg/gy4ZkfgCB)
 
-Necesitas Windows x64 y Steam **Build106_CL176207**. Extrae el ZIP completo para jugadores. Para las partes de modelos, los sonidos de contacto y la corrección del viento, ejecuta primero **AssetTools/Prepare-PlayerAssets.cmd** con los archivos de tu juego. Abre **Setup.exe**, selecciona la carpeta preparada si la has creado e instala el mod. Conecta el visor y los mandos, elige el entorno de RV e inicia la partida. Después usa **GothicVR.exe** o el acceso directo instalado. [Instalación](Install.es.md)
+Necesitas **Windows x64**, la edición de Steam **Build106_CL176207**, un visor conectado al PC y dos mandos. Los controles se describen para Quest con Touch Plus, en **OpenXR** u **OpenVR (SteamVR)**. Las guías están disponibles en diez idiomas. Los menús del mod siguen el idioma de los textos de Gothic y admiten español, inglés, ruso, alemán y polaco. Puedes elegir el doblaje por separado.
 
-## Primeros pasos
+## Novedades desde la versión 0.3.4
 
-Abre la bolsa con **X** y apunta con el mando derecho. El rayo y la selección siguen la misma dirección. El gatillo derecho selecciona, **A** usa, **B** suelta una unidad permitida y **X** retrocede. Al reabrir los accesos rápidos se recuperan los iconos que falten. El laúd, la pipa de agua y el saco de dormir pueden sustituir otra asignación incluso con las ocho casillas ocupadas.
+- **Dos esquemas de control.** El predeterminado, **2 · Acrobacia**, coloca la bolsa, la pausa y el mapa en una rueda junto a la mano izquierda. **B** conserva los objetos y las armas a la derecha. En el mundo, **X** saca o guarda el arma. En los menús, **X** vuelve atrás. Si prefieres las asignaciones anteriores, elige **1 · Clásico**.
+- **Movimiento.** El stick izquierdo diferencia mejor el paso de la carrera. Dos impulsos a fondo activan el esprint. Si el héroe ha aprendido Acrobacia, combina el stick con un doble agarre izquierdo para rodar. Tras saquear o recoger un objeto, puedes mantener el stick inclinado para continuar en esa dirección.
+- **Combate.** La espada retrocede al chocar con otra hoja. Los rivales expertos pueden responder antes y una guardia alta puede dejar las piernas expuestas. Con el arco tensado, los hombros siguen las manos al cambiar de objetivo y el codo derecho se dobla con mayor naturalidad.
+- **Comida.** Basta acercar a la boca un alimento que hayas recogido de la mesa. Se ha reducido la pausa del primer bocado y la mano conserva mejor la postura.
 
-Agarra, lanza y atrapa objetos, guárdalos junto al pecho, trepa y nada. Bloquea golpes, tensa el arco o monta la ballesta a mano y lanza hechizos desde la palma. Saca el mapa del centro de la rueda B para dibujar o borrar. Cocina y prepara pociones desde el panel de recetas, toca el laúd y conversa. Un nombre rojo indica propiedad ajena; un testigo puede reconocer el robo en cuanto la agarras. [Controles](Controls.es.md)
+## Empieza a jugar
 
-## Ajustes y solución de problemas
+1. Si usas 0.3.4, pulsa **Buscar actualizaciones** y abre el enlace de GitHub. Cierra el juego, descarga y extrae `GothicVR-0.3.500-Setup-Win64.zip` y abre `Setup.exe`. Puedes reutilizar la carpeta de recursos de 0.3.4. Para crearla ejecuta `AssetTools/Prepare-PlayerAssets.cmd` con la ruta de tu juego.
+2. Elige el entorno de RV, conecta ambos mandos y pulsa **Jugar en RV**. Si aparece la lista de mods, activa **GothicVRBridge**. En adelante usa `GothicVR.exe` o el acceso directo 0.3.500.
+3. En el menú principal presiona el stick derecho (**R3**) para abrir **Ajustes de RV**. Elige **De pie** o **Sentado**. Activa **Autocalibrar brazos** con **A**, mira al frente y extiende los brazos a los lados durante un segundo a la altura de los hombros. **X** vuelve atrás.
+4. En la partida pulsa **Y**. Acerca una mano libre a la bolsa de arriba y aprieta el botón lateral de agarre. Apunta con la derecha y elige con el gatillo derecho. **A** usa el objeto, **B** suelta una unidad permitida y **X** cierra la bolsa. Para guardar o cargar elige el icono inferior derecho de la rueda **Y**. El mapa está abajo a la izquierda.
 
-Pulsa **Y** y haz clic en la palanca derecha. Ajusta la altura de los ojos en centímetros, centra la vista, cambia el umbral de giro del torso o restablece la calibración. Los perfiles gráficos son ajustes del juego, Optimizer, Optimizer + DLSS 58% y Optimizer + DLSS 50%. Los dos últimos requieren DLSS activo y resolución fija. Una combinación manual figura como personalizada. La resolución de SteamVR y Cheeky se controlan por separado. Compara los perfiles en la misma escena de tu PC.
+## Imagen y comodidad
 
-Si oyes sonido sin imagen, comprueba la conexión del visor, el entorno elegido y el proveedor OpenXR activo o SteamVR. Reinicia desde el lanzador. Si se congela el cursor, abre **Insert → LuaLoader → Script UI**, reinicia el cursor del menú, espera el aviso de que está listo, cierra la interfaz y haz clic en la ventana de Gothic. Si Setup no encuentra el juego, selecciona la carpeta de Steam que contiene G1R. Para reparar archivos o sombras estéreo, sal de Gothic por completo y repite la instalación.
+El perfil **Optimizer** conserva la escala de renderizado. Los perfiles **Optimizer + DLSS 58%** y **50%** requieren DLSS activo y resolución fija. A menor escala, menor nitidez. **VD / OFXR · 45 FPS** ajusta la escala según la carga. Compara los perfiles en el mismo lugar con **Métricas de rendimiento**. **Ajustes del juego** recupera los valores de Gothic.
 
-Mod de aficionados no oficial, creado por **Anunnak & Codex**. El código original del mod tiene licencia MIT. La publicación incluye un archivo de código fuente y los avisos de terceros. [UEVR](https://github.com/praydog/UEVR)
+Para mantener el horizonte estable al rodar, desactiva **Cámara al rodar (experimental)**. Puedes ajustar el giro del cuerpo entre 30° y 85°. Si hay sonido sin imagen, comprueba el proveedor OpenXR o inicia SteamVR según el modo elegido y vuelve a arrancar desde el lanzador. Para recuperar un puntero inmóvil, consulta el final de la [guía de controles](Controls.es.md).
+
+Mod no oficial de **Anunnak & Codex**. El código original del mod tiene licencia MIT. El archivo de código fuente incluye los avisos de terceros. [UEVR de praydog](https://github.com/praydog/UEVR).

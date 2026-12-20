@@ -1,23 +1,30 @@
-# Gothic Remake VR 0.3.4 · Instalación
+# Gothic Remake VR 0.3.500 · Instalación y actualización
 
-[English](Install.md) · [Русский](Install.ru.md) · [Deutsch](Install.de.md) · [Polski](Install.pl.md) · [Español](Install.es.md)
+[English](Install.md) · [Русский](Install.ru.md) · [Deutsch](Install.de.md) · [Polski](Install.pl.md) · **Español** · [Français](Install.fr.md) · [Italiano](Install.it.md) · [Português (Brasil)](Install.pt-BR.md) · [简体中文](Install.zh-CN.md) · [日本語](Install.ja.md)
 
-Esta versión sucede a la **0.3.374**. Extrae todo el ZIP y vuelve a ejecutar **AssetTools/Prepare-PlayerAssets.cmd** con tu instalación de Steam Build106. Selecciona la nueva carpeta en **Setup.exe**. Haz una copia de las partidas antes de actualizar.
+**[GothicVR-0.3.500-Setup-Win64.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)**
 
-1. Instala Gothic 1 Remake desde Steam en Windows x64, **Build106_CL176207**. Abre el juego una vez y ciérralo. En Steam, **Administrar → Ver archivos locales** abre la carpeta que contiene **G1R**.
+> Haz una copia de las partidas. Si al cargar solo ha cambiado la versión de **GothicVRBridge**, elige **Continue anyway** (continuar de todos modos) para conservar la actualización. Si faltan otros mods, revísalos primero. Guarda en una ranura nueva.
 
-2. Extrae el archivo completo **GothicVR-0.3.4-Setup-Win64.zip** en una carpeta con permiso de escritura. Mantén juntos **Setup.exe**, **GothicVR.exe**, **AssetTools/** y las guías.
+[Controles](Controls.es.md) · [Guía del jugador](README.es.md)
 
-3. Para preparar las partes separables de los modelos, los materiales, la corrección del viento y los sonidos de contacto de las palmas, ejecuta primero **AssetTools/Prepare-PlayerAssets.cmd**. Selecciona tu instalación del juego. La herramienta lee sus archivos y descarga las versiones previstas de sus herramientas y dependencias. Conserva la carpeta de resultados indicada al final. Puedes añadir estos recursos más tarde repitiendo la instalación.
+Para **Gothic 1 Remake** de Steam en Windows x64, versión **Build106_CL176207**, con visor de RV para PC y dos mandos. OpenXR y OpenVR (SteamVR) admiten ambas manos.
 
-4. Abre **Setup.exe**. Elige el idioma arriba, comprueba la ruta del juego e indica la carpeta de resultados en el campo de recursos opcionales. Pulsa **Instalar**. El instalador verifica la descarga oficial de UEVR de praydog y extrae cinco piezas de laúd de los archivos del juego. Las voces opcionales necesitan archivos compatibles de una instalación local anterior. La reinstalación conserva la calibración y las asignaciones de los mandos.
+## Si ya tienes la versión 0.3.4
 
-5. Conecta el visor y los dos mandos. En **Modo de RV…**, elige **OpenXR** (el proveedor activo del PC) u **OpenVR (SteamVR)** y guarda. Para OpenVR, inicia SteamVR. La elección se aplica al siguiente inicio de Gothic y se conserva al reinstalar. La opción de usar la selección existente de UEVR devuelve el control a UEVR. También puedes abrir el selector desde Inicio.
+En el lanzador anterior pulsa **Buscar actualizaciones** y haz clic en **Abrir la versión 0.3.500 en GitHub**. El enlace abre la página de descarga. Conserva una copia de tus partidas, cierra Gothic por completo y sigue los pasos siguientes. Puedes volver a seleccionar los recursos preparados para 0.3.4. Se conservan la calibración, las asignaciones de los mandos y el entorno de RV elegido para Gothic.
 
-6. Pulsa **Jugar en RV**. Después usa **GothicVR.exe** o el acceso directo GothicVR. Si Gothic muestra su lista de mods, activa **GothicVRBridge**. Carga una partida, abre la bolsa con **X**, apunta a un objeto y selecciónalo con el gatillo derecho. Cierra con **X**. Pulsa **Y** y haz clic en la palanca derecha para ajustar la altura de los ojos y centrar la vista.
+## Instalación
 
-Si falla la descarga de UEVR, coloca el **uevr.zip** original de la versión oficial indicada junto a Setup.exe y repite la instalación. El instalador comprueba su SHA-256. [UEVR nightly 01143](https://github.com/praydog/UEVR-nightly/releases/tag/nightly-01143-4ee5c6b6162dee2291fc75f9dfc57667f6d45a2d)
+1. Si es tu primera instalación, abre Gothic una vez en Steam y ciérralo. En la biblioteca, selecciona **Administrar → Ver archivos locales**. Copia la ruta de la carpeta que contiene `G1R`.
+2. Descarga [GothicVR-0.3.500-Setup-Win64.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) y extrae **todo el ZIP** en una carpeta con permiso de escritura. Mantén juntos `Setup.exe`, `GothicVR.exe`, `AssetTools` y las guías.
+3. **Recursos opcionales.** Si quieres preparar rostros detallados, partes separables, materiales de pintura, sonidos de impacto de las manos y la corrección del viento, ejecuta `AssetTools/Prepare-PlayerAssets.cmd`. Pega la ruta del paso 1. La herramienta descarga sus dependencias, las verifica y lee tu instalación. La carpeta de resultados predeterminada es `Documentos/GothicVR-0.3.500-Assets`. Puedes añadirla más adelante repitiendo la instalación.
+4. Abre `Setup.exe`, elige el idioma arriba, comprueba la carpeta del juego y, si corresponde, señala la carpeta de resultados en **Carpeta de recursos opcionales**. Pulsa **Instalar**. El instalador descarga y verifica UEVR de praydog y extrae cinco piezas de laúd de tu juego. Las voces opcionales requieren archivos locales compatibles de una instalación anterior.
+5. Conecta el visor y los dos mandos. En **Modo de RV…** elige **OpenXR** para usar el proveedor activo del PC u **OpenVR** para usar SteamVR. En el segundo caso inicia SteamVR antes de jugar. Guarda la selección. Se aplica al siguiente inicio de Gothic. Para delegar la elección en UEVR, selecciona su configuración existente.
+6. Pulsa **Jugar en RV**. Si aparece una lista de mods, activa **GothicVRBridge**. A partir de ahora usa `GothicVR.exe` o el acceso directo de la versión **0.3.500**.
 
-[Controles](Controls.es.md) · [README](README.es.md)
+## Primera partida
 
-Anunnak & Codex
+En el menú principal pulsa **R3** (presiona el stick derecho), selecciona **De pie** o **Sentado** y activa **Autocalibrar brazos** con **A**. Mira al frente y extiende los brazos a los lados a la altura de los hombros durante un segundo. Con **2 · Acrobacia**, pulsa **Y** y aprieta el agarre sobre la bolsa de arriba. **X** cierra el inventario. La pausa está abajo a la derecha de la rueda Y.
+
+Si la descarga de UEVR falla, coloca el archivo original `uevr.zip` de [UEVR nightly 01143](https://github.com/praydog/UEVR-nightly/releases/tag/nightly-01143-4ee5c6b6162dee2291fc75f9dfc57667f6d45a2d) junto a `Setup.exe`, sin descomprimirlo. Repite la instalación. El instalador comprueba el SHA-256.

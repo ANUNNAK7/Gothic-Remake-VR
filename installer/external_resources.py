@@ -38,7 +38,7 @@ def official_archive(folder):
     if matches(target, UEVR_HASH):
         return target
     print(text("downloading"), flush=True)
-    request = urllib.request.Request(UEVR_URL, headers={"User-Agent":"GothicVR-Setup/0.3.4"})
+    request = urllib.request.Request(UEVR_URL, headers={"User-Agent":"GothicVR-Setup/0.3.500"})
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         part = Path(tmp)/"uevr.zip"
         try:

@@ -7,7 +7,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = "0.3.4"
+VERSION = "0.3.500"
 MOD = ROOT / ("GothicVR-" + VERSION)
 TEMPLATES = HERE / "github"
 RELEASE = ROOT / (MOD.name + "-Public")
@@ -24,13 +24,13 @@ def source_files():
 
     for path in sorted((ROOT / "licenses").glob("*")):
         add(path, path.relative_to(ROOT))
-    for name in ("README.md", "README.ru.md", "README.de.md", "README.pl.md", "README.es.md",
+    for name in ("README.md", "README.ru.md", "README.de.md", "README.pl.md", "README.es.md", "README.fr.md", "README.it.md", "README.pt-BR.md", "README.zh-CN.md", "README.ja.md",
                  "DEVELOPMENT.md", "COPYING", "THIRD_PARTY.md", "requirements-dev.txt"):
         add(TEMPLATES / name, name)
     add(TEMPLATES / "source.gitignore", ".gitignore")
     for name in ("prepare_checkout.py", "check.py"):
         add(TEMPLATES / name, Path("tools") / name)
-    for suffix in ("", ".ru", ".de", ".pl", ".es"):
+    for suffix in ("", ".ru", ".de", ".pl", ".es", ".fr", ".it", ".pt-BR", ".zh-CN", ".ja"):
         add(TEMPLATES / ("AssetTools" + suffix + ".md"), Path("tools/asset-guides") / ("README" + suffix + ".md"))
     for name in ("COPYING", "THIRD_PARTY.md"):
         add(TEMPLATES / name, Path("tools/asset-guides") / name)

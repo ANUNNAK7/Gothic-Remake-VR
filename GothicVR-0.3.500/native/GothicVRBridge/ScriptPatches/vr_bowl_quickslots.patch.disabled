@@ -1,0 +1,74 @@
+--- a/Script/Items/GenericItems/FoodGeneric.as
++++ b/Script/Items/GenericItems/FoodGeneric.as
+@@ -123,6 +123,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -143,6 +144,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -229,6 +231,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -249,6 +252,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -270,6 +274,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -378,6 +383,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+     default AddPossibleActionAfterDrop(GameplayTag::Action_Eat_Item);
+@@ -548,6 +554,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -615,6 +622,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Item_Property_TraderRegen);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+@@ -636,6 +644,7 @@
+     default m_CanBeSpawned = true;
+     default SetItemType(GameplayTag::Item_Food_Bowl);
+     default AddItemSpec(GameplayTag::Item_Property_Consumable);
++    default AddItemSpec(GameplayTag::Item_Property_QuickConsumable);
+     default AddItemSpec(GameplayTag::Item_Property_Size_Small);
+     default AddItemSpec(GameplayTag::Food_Cooked);
+     default AddPossibleActionAfterDrop(GameplayTag::Action_Eat_Item);

@@ -304,11 +304,12 @@ class LauncherCheck {
         trusted = {r["file"]:r for r in json.loads(original_setup.read("files.json")) if vendor_row(r["file"])}
         assert digest(json.dumps(trusted,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()) == VENDOR_MANIFEST_HASH
         old_version = original_setup.read("release.txt").decode("ascii")
-        assert old_version in ("0.3.330", "0.3.359", "0.3.374", VERSION)
+        assert old_version in ("0.3.330", "0.3.359", "0.3.374", "0.3.4", VERSION)
     if old_version == VERSION:
         previous=pkg
     else:
-        old_hash={"0.3.374":"4141d3ddc8f94923ff62b85b1e0e36016d04d540f7cf7d5c50e0c0be8d461119",
+        old_hash={"0.3.4":"e498f06e4f8ac06192886c6a0f570b91a4dbb764a4b45e7eb750393d76c2e3bf",
+                  "0.3.374":"4141d3ddc8f94923ff62b85b1e0e36016d04d540f7cf7d5c50e0c0be8d461119",
                   "0.3.330":"570f70d86e00df0d35cf36e1bcdf3e941e15d270cc3fa8576706cb41ae7ead4a",
                   "0.3.359":"96c5234b2f40a3e2ed5b0ef4a7ecaa6eb430553bfa352c658562adb512c9bb01"}
         with donor.open("rb") as stream:
@@ -367,4 +368,5 @@ if __name__=="__main__":
     parser.add_argument("--assets",type=Path,help="Optional prepared assets to exercise verified import")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
-        check(args.game.resolve(), Path(tmp), args.donor.resolve(), args.uevr, args.assets)
+        check(args.game.resolve(), Path(tmp), args.donor.resolve(), args.uevr,
+              args.assets.resolve() if args.assets else None)

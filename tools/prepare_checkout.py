@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "installer"))
 from release_payload import extract_payload
 
-VERSION = "0.3.4"
+VERSION = "0.3.500"
 MOD = Path("GothicVR-" + VERSION)
 FILES = {
     "app/GothicVRRuntime.exe": MOD / "tools/GothicVRRuntime.exe",

@@ -1,27 +1,34 @@
-# Gothic Remake VR 0.3.4
+# Gothic Remake VR 0.3.500 · Player guide
 
-[English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md)
+**English** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-**VR settings, art and physical interaction**
+**[Download for Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [Source](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
 
-Open **VR Settings** from the main menu or pause screen with **R3**. Choose standing or seated play. Select automatic arm calibration, press **A**, look forward and hold both arms out at shoulder height for a second. The game saves the estimates for each arm. **X** cancels before completion. Eye offsets are independent. In seated mode, push the right stick down to crouch and reach items on the floor. Use the same stick again to stand. The settings panel also controls performance metrics and graphics profiles.
+[Installation and updates](Install.md) · [Quest controls](Controls.md)
 
-The cooking menu shows ingredients, quantities and progress. Hands stay under your control at the pan and cauldron. This release also improves close-range contact, facial detail and teeth, and reduces repeated collision tests. The launcher can check GitHub for new releases and has links to the repository and Discord.
+Explore the Valley of Mines through the hero’s eyes in **Gothic 1 Remake**. Reach out to catch a thrown item, meet a sword with your own blade or draw a bow to your cheek. Climb with alternating grips, swim with your arms, cook over a fire, play the lute, annotate maps and books, or pack an easel and paint wherever you stop.
 
-Gothic Remake VR is a seated or standing PCVR mod for the Steam game. The hero keeps a tracked body, hands, sleeves and shadows. You can play with Quest 3 Touch Plus through OpenXR or OpenVR (SteamVR). The menus follow Gothic’s **text language** in English, Russian, German, Polish or Spanish, independently of the voice language.
+You need Windows x64, the Steam edition **Build106_CL176207**, a PC VR headset and two controllers. Both **OpenXR** and **OpenVR (SteamVR)** support tracked hands. The guides cover ten languages. The mod interface supports English, Russian, German, Polish and Spanish.
 
-Install on Windows x64 with Steam **Build106_CL176207**. Extract the complete player ZIP. For optional model parts, contact sounds and the wind fix, first run **AssetTools/Prepare-PlayerAssets.cmd** against your own game files. Open **Setup.exe**, select the output folder if prepared, then install. Connect the headset and controllers, choose a VR runtime and play. On later launches use **GothicVR.exe** or the installed shortcut. [Installation](Install.md)
+## What changed since 0.3.4
 
-## First steps
+- In **Acrobatics**, press **X** to draw your weapon and press it again to put it away. Clicking the right stick no longer toggles weapons in this scheme. **X** still goes back in menus.
+- **Two control schemes.** Acrobatics is the default. Press **Y** to open a wheel at your left wrist. Grip the backpack at the top for inventory, the lower-right icon for pause, save and load, or the lower-left icon for the map. **B** keeps weapons and items on the right. Choose **Classic** in VR Settings for the original layout.
+- **Walk, run and sprint.** Tilt the left stick farther to run. Push it all the way twice in the same direction and hold the second push to sprint. After picking up an object or looting, you can keep walking without centring the stick. You can also move while taking an arrow or drawing the bow.
+- **Combat roll.** Learn Acrobatics, tilt the left stick and squeeze the left grip twice, releasing it between presses. The camera follows the roll by default. Switch off **Roll camera** for a level horizon. New profiles start with a 30° torso turn threshold.
+- **Sword fighting.** Striking an opponent’s blade can force a block even before they raise their guard. Blades recoil on contact. Skilled opponents can counter sooner. Parries and hits on exposed parts of the visible body register more consistently.
+- **Archery.** With the string drawn, your shoulders follow the direction of your hands more quickly. The right elbow stays steadier when you turn sharply with the string at your cheek.
+- **Eating from the world.** Taking the first bite of food such as a carrot or sausage now releases the original object as it enters your inventory. This reduces stalls and wrist twisting while you eat.
 
-Aim the right controller in your own inventory (**X**). The visible ray and selection now follow the same direction. Right trigger selects, **A** uses, **B** drops one permitted item, **X** goes back. The quick-slot editor restores missing icons when reopened. A lute, water pipe or bedroll can replace an occupied item slot even with all eight full.
+**Update from 0.3.4** · In the launcher choose **Check for updates → Open release 0.3.500 on GitHub**. Close Gothic, extract the full Windows ZIP into a fresh folder and run **Setup.exe**. Use the new **GothicVR 0.3.500** shortcut.
 
-Grip world objects, throw and catch them, stow them at your chest, climb and swim. Meet melee attacks with your guard, draw a bow or cock a crossbow by hand and cast from your palm. Pull the map from the centre of the B wheel to draw or erase on it. Cook and brew from the recipe panel, play the lute and talk to characters. A red name marks another person’s property; taking it by hand can alert witnesses. [Controller guide](Controls.md)
+## First launch
 
-## Settings and recovery
+1. Start Gothic once outside VR and exit. Extract **GothicVR-0.3.500-Setup-Win64.zip** in full. To add detailed faces, easels, painting textures and palm sounds, run **AssetTools/Prepare-PlayerAssets.cmd** against your own installation or reuse the folder prepared for 0.3.4.
+2. Run **Setup.exe**. Select the folder containing **G1R** and, if available, the optional assets folder. Choose **Install**, then **VR runtime…**. For OpenVR start SteamVR. Connect both controllers and select **Play in VR**. Enable **GothicVRBridge** if a list of mods appears.
+3. At the main menu click the right stick (**R3**) for **VR Settings**. Select standing or seated, then **Auto-calibrate arms → A**. Look ahead and hold both arms out to the sides at shoulder height for a second. Each mode saves its own eye height. While seated, tilt the right stick down to reach the floor and again to stand.
+4. In the world use **A** to interact, or hold the side grip to physically carry an object. Release it at your chest or over a shoulder to stow it. Open your bag from **Y** and point with your right hand. Click with the trigger, release and click a slot to assign it. Grip the highlighted slot on **B** to take it.
 
-Press **Y**, then click the right stick. Adjust eye level in centimetres, recenter the view, change body-turn threshold or reset calibration. Graphics choices are **Game settings**, **Optimizer**, **Optimizer + DLSS 58%** and **Optimizer + DLSS 50%**. The last two need DLSS with fixed resolution. A mixed manual configuration displays as Custom. SteamVR resolution and Cheeky are controlled separately. Compare the same scene on your own hardware.
+## Image and comfort
 
-If the headset has audio but no image, check the selected runtime, headset connection and active OpenXR provider or SteamVR, then restart via the launcher. If the inventory cursor freezes, open **Insert → LuaLoader → Script UI**, restart the menu cursor, wait for the ready message, close the overlay and focus the Gothic window. If Setup cannot find the game, choose the Steam folder containing G1R. To repair files or stereo shadows, exit Gothic completely and run Setup again.
-
-Unofficial fan mod by **Anunnak & Codex**. The original mod code is licensed under MIT. The release includes the corresponding source archive and third-party notices. [UEVR](https://github.com/praydog/UEVR)
+Start with **Optimizer** to keep your current render scale. The fixed 58% and 50% DLSS profiles trade detail for speed. **VD / OFXR · 45 FPS** adjusts scale with load. Return to game settings to undo the overrides. Enable metrics in VR Settings for game FPS and frame time. If the roll feels uncomfortable, turn off **Roll camera (experimental)**. You can still roll.

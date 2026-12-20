@@ -1,8 +1,8 @@
 # Earlier Windows builds
 
-For Gothic 1 Remake Build106, download **GothicVR-0.3.4-Setup-Win64.zip** from the [0.3.4 release](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4). Extract the ZIP and run `Setup.exe`. For the corresponding development files, choose **GothicVR-0.3.4-Source.zip** on the same page.
+For Gothic 1 Remake Build106, download **GothicVR-0.3.500-Setup-Win64.zip** from the [0.3.500 release](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500). Extract the ZIP and run `Setup.exe`. For the corresponding development files, choose **GothicVR-0.3.500-Source.zip** on the same page.
 
-The original code in [0.3.4](GothicVR-0.3.4/) is under [MIT](COPYING). For earlier snapshots see the original notices for [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) and [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md). The new numbering starts after 0.3.374.
+The original code in [0.3.500](GothicVR-0.3.500/) is under [MIT](COPYING). For earlier snapshots see the original notices for [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) and [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md).
 
 | Version | Changes in that build |
 | --- | --- |
@@ -12,12 +12,14 @@ The original code in [0.3.4](GothicVR-0.3.4/) is under [MIT](COPYING). For earli
 | 0.3.330 | Improved hand contact, wall sliding, grips and throws. Added pencil drawing and erasing on the map, seated item use, a dedicated cooking and alchemy menu and a dropped torch that lights dry ground. |
 | [0.3.359](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.359) | Local preparation of optional game assets. |
 | [0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374) | Five-language setup and player guides, revised inventory and quick slots. |
+| [0.3.4](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4) | VR Settings, standing and seated calibration, painting, books, portable furniture, launcher updates and improved combat. |
+| [0.3.500](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) | Acrobatics and Classic layouts, X to draw or put away a weapon in Acrobatics, left-hand wheel, sprint, rolls, improved movement, sword contacts, archery and eating. |
 
 ## Архив версий для Windows
 
-Для Gothic 1 Remake Build106 скачайте **GothicVR-0.3.4-Setup-Win64.zip** со [страницы 0.3.4](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4), распакуйте и запустите `Setup.exe`. Исходники этой версии лежат рядом в **GothicVR-0.3.4-Source.zip**.
+Для Gothic 1 Remake Build106 скачайте **GothicVR-0.3.500-Setup-Win64.zip** со [страницы 0.3.500](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500), распакуйте и запустите `Setup.exe`. Исходники этой версии лежат рядом в **GothicVR-0.3.500-Source.zip**.
 
-Собственный код [0.3.4](GothicVR-0.3.4/) доступен по [MIT](COPYING). Ранее выпущенные версии [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) и [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md) сохраняют исходные лицензии. Новая нумерация начинается после 0.3.374.
+Собственный код [0.3.500](GothicVR-0.3.500/) доступен по [MIT](COPYING). Ранее выпущенные версии [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) и [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md) сохраняют исходные лицензии.
 
 | Версия | Что в ней появилось |
 | --- | --- |
@@ -27,3 +29,5 @@ The original code in [0.3.4](GothicVR-0.3.4/) is under [MIT](COPYING). For earli
 | 0.3.330 | Улучшились упор ладони, скольжение вдоль стены, хват и бросок. Появились рисунки карандашом и ластик на карте, использование предметов сидя и отдельное меню готовки и алхимии. Брошенный факел продолжал освещать сухую землю. |
 | [0.3.359](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.359) | Подготовка дополнительных ресурсов из локальной копии игры. |
 | [0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374) | Установщик и инструкции на пяти языках, обновлённый инвентарь и быстрые слоты. |
+| [0.3.4](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4) | Настройки VR, калибровка стоя и сидя, живопись, книги, переносимая мебель, проверка обновлений и улучшения боя. |
+| [0.3.500](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) | Две схемы управления, оружие на X в «Акробатике», левый круг, спринт, кувырки, улучшения движения, боя на мечах, стрельбы из лука и еды. |
