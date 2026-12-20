@@ -1,18 +1,20 @@
-# Gothic Remake VR 0.3.500 · Guida al gioco
+# Gothic Remake VR 0.3.501 · Guida al gioco
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-**[Scarica per Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [Codice sorgente](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
+**[Scarica per Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [Codice sorgente](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
 
 [Installazione](Install.it.md) · [Comandi](Controls.it.md)
 
 Esplora **Gothic 1 Remake** in prima persona con il corpo, le braccia e le ombre dell’eroe. Alza la spada per fermare un fendente, tendi l’arco con le mani o indica un oggetto nella borsa. Puoi anche arrampicarti, nuotare, cucinare, suonare il liuto, scrivere sui libri e dipingere al cavalletto.
 
-[Scarica la versione per Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) · [Discord della community](https://discord.gg/gy4ZkfgCB)
+[Scarica la versione per Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501) · [Discord della community](https://discord.gg/gy4ZkfgCB)
 
 Servono **Windows x64**, l’edizione Steam **Build106_CL176207**, un visore collegato al PC e due controller. I comandi sono descritti per Quest con Touch Plus, sia in **OpenXR** sia in **OpenVR (SteamVR)**. Le guide sono disponibili in dieci lingue. I menu della mod seguono la lingua dei testi di Gothic e supportano inglese, russo, tedesco, polacco e spagnolo. Puoi scegliere il doppiaggio a parte. La guida riporta i nomi delle opzioni dell’interfaccia inglese.
 
-## Novità dalla versione 0.3.4
+**0.3.501** · Aprire le ruote **B** e **Y** o passare dall’una all’altra non interrompe più la camminata, la corsa o lo scatto.
+
+## Comandi e meccaniche di gioco
 
 - **Due schemi di controllo.** Con **2 · Acrobatics**, lo schema predefinito, la borsa, la pausa e la mappa sono sulla ruota al polso sinistro. **B** mantiene gli oggetti e le armi a destra. Durante l’esplorazione, **X** estrae o ripone l’arma. Nei menu, **X** torna indietro. Scegli **1 · Classic** per tornare ai comandi precedenti.
 - **Movimento.** L’inclinazione della levetta sinistra distingue meglio il passo dalla corsa. Due spinte a fondo fanno scattare l’eroe. Una volta imparata l’acrobazia, inclina la levetta e premi due volte il pulsante di presa sinistro per fare una capriola. Dopo aver raccolto un oggetto o preso il bottino, tieni la levetta inclinata per ripartire.
@@ -21,8 +23,8 @@ Servono **Windows x64**, l’edizione Steam **Build106_CL176207**, un visore col
 
 ## Per iniziare
 
-1. Se hai la 0.3.4, fai clic su **Check for updates** e apri il collegamento a GitHub. Chiudi il gioco, scarica ed estrai `GothicVR-0.3.500-Setup-Win64.zip`, poi avvia `Setup.exe`. Puoi riutilizzare le risorse della 0.3.4 oppure prepararle a partire dalla tua copia del gioco con `AssetTools/Prepare-PlayerAssets.cmd`.
-2. Collega i controller, scegli il runtime VR e premi **Play in VR**. Se appare l’elenco delle mod, attiva **GothicVRBridge**. In seguito usa `GothicVR.exe` o il collegamento 0.3.500.
+1. Se hai la 0.3.500, fai clic su **Check for updates** e apri il collegamento a GitHub. Chiudi il gioco, scarica ed estrai `GothicVR-0.3.501-Setup-Win64.zip`, poi avvia `Setup.exe`. Puoi riutilizzare le risorse della 0.3.500 oppure prepararle a partire dalla tua copia del gioco con `AssetTools/Prepare-PlayerAssets.cmd`.
+2. Collega i controller, scegli il runtime VR e premi **Play in VR**. Se appare l’elenco delle mod, attiva **GothicVRBridge**. In seguito usa `GothicVR.exe` o il collegamento 0.3.501.
 3. Nel menu principale premi la levetta destra (**R3**) per aprire **VR Settings**. Scegli **Standing** (in piedi) o **Seated** (da seduto). Avvia **Auto-calibrate arms** con **A**, guarda avanti e allarga le braccia all’altezza delle spalle per un secondo. **X** torna indietro.
 4. In gioco premi **Y**. Avvicina una mano libera alla borsa in alto e premi il pulsante laterale di quella mano. Punta con la destra e seleziona con il grilletto destro. **A** usa l’oggetto, **B** ne lascia cadere un’unità se consentito e **X** chiude l’inventario. Per salvare o caricare scegli l’icona in basso a destra sulla ruota **Y**. La mappa è in basso a sinistra.
 

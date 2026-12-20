@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = ROOT / "GothicVR-0.3.500"
+MOD = ROOT / "GothicVR-0.3.501"
 
 
 def run(test):

@@ -1,8 +1,8 @@
 # Earlier Windows builds
 
-For Gothic 1 Remake Build106, download **GothicVR-0.3.500-Setup-Win64.zip** from the [0.3.500 release](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500). Extract the ZIP and run `Setup.exe`. For the corresponding development files, choose **GothicVR-0.3.500-Source.zip** on the same page.
+For Gothic 1 Remake Build106, download **GothicVR-0.3.501-Setup-Win64.zip** from the [0.3.501 release](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501). Extract the ZIP and run `Setup.exe`. For the corresponding development files, choose **GothicVR-0.3.501-Source.zip** on the same page.
 
-The original code in [0.3.500](GothicVR-0.3.500/) is under [MIT](COPYING). For earlier snapshots see the original notices for [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) and [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md).
+The original code in [0.3.501](GothicVR-0.3.501/) is under [MIT](COPYING). For earlier snapshots see the original notices for [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) and [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md).
 
 | Version | Changes in that build |
 | --- | --- |
@@ -14,12 +14,13 @@ The original code in [0.3.500](GothicVR-0.3.500/) is under [MIT](COPYING). For e
 | [0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374) | Five-language setup and player guides, revised inventory and quick slots. |
 | [0.3.4](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4) | VR Settings, standing and seated calibration, painting, books, portable furniture, launcher updates and improved combat. |
 | [0.3.500](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) | Acrobatics and Classic layouts, X to draw or put away a weapon in Acrobatics, left-hand wheel, sprint, rolls, improved movement, sword contacts, archery and eating. |
+| [0.3.501](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501) | The B and Y wheels keep walking, running and sprinting active while you select items or switch wheels. |
 
 ## Архив версий для Windows
 
-Для Gothic 1 Remake Build106 скачайте **GothicVR-0.3.500-Setup-Win64.zip** со [страницы 0.3.500](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500), распакуйте и запустите `Setup.exe`. Исходники этой версии лежат рядом в **GothicVR-0.3.500-Source.zip**.
+Для Gothic 1 Remake Build106 скачайте **GothicVR-0.3.501-Setup-Win64.zip** со [страницы 0.3.501](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501), распакуйте и запустите `Setup.exe`. Исходники этой версии лежат рядом в **GothicVR-0.3.501-Source.zip**.
 
-Собственный код [0.3.500](GothicVR-0.3.500/) доступен по [MIT](COPYING). Ранее выпущенные версии [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) и [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md) сохраняют исходные лицензии.
+Собственный код [0.3.501](GothicVR-0.3.501/) доступен по [MIT](COPYING). Ранее выпущенные версии [0.3.359](GothicVR-0.3.359/THIRD_PARTY.md) и [0.3.374](GothicVR-0.3.374/THIRD_PARTY.md) сохраняют исходные лицензии.
 
 | Версия | Что в ней появилось |
 | --- | --- |
@@ -31,3 +32,4 @@ The original code in [0.3.500](GothicVR-0.3.500/) is under [MIT](COPYING). For e
 | [0.3.374](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.374) | Установщик и инструкции на пяти языках, обновлённый инвентарь и быстрые слоты. |
 | [0.3.4](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.4) | Настройки VR, калибровка стоя и сидя, живопись, книги, переносимая мебель, проверка обновлений и улучшения боя. |
 | [0.3.500](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) | Две схемы управления, оружие на X в «Акробатике», левый круг, спринт, кувырки, улучшения движения, боя на мечах, стрельбы из лука и еды. |
+| [0.3.501](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501) | Круги B и Y больше не прерывают ходьбу, бег и спринт при выборе предметов и переключении между кругами. |

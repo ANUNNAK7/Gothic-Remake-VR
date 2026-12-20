@@ -1,10 +1,10 @@
-# GothicVR 0.3.500 · Component licenses
+# GothicVR 0.3.501 · Component licenses
 
 Anunnak & Codex · Copyright (c) 2026 Anunnak
 
-[MIT License](COPYING) · [GothicVR-0.3.500-Source.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip)
+[MIT License](COPYING) · [GothicVR-0.3.501-Source.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Source.zip)
 
-This notice covers version 0.3.500. Earlier releases keep their original license terms.
+This notice covers version 0.3.501. Earlier releases keep their original license terms.
 
 **EN** — This edition’s original mod, launcher, installer, test and build code is licensed under MIT. Third-party components retain their own notices.
 

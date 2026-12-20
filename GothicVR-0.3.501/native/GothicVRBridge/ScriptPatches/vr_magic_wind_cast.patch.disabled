@@ -1,0 +1,12 @@
+--- a/Script/GAS/Abilities/Spells/Spells/Base/GA_Spell_Wind.as
++++ b/Script/GAS/Abilities/Spells/Spells/Base/GA_Spell_Wind.as
+@@ -7,1 +7,4 @@
++        auto VR = UGothicVRInventoryBridge.GetDefaultObject();
++        if (VR.HasVRMagicPose(owner) && (IsA(UGA_Spell_FistOfWind::StaticClass()) || IsA(UGA_Spell_BreathOfDeath::StaticClass())))
++            return VR.GetVRProjectileSpawnOrigin();
+         return owner.GetActorLocation();
+@@ -14,1 +17,4 @@
++        auto VR = UGothicVRInventoryBridge.GetDefaultObject();
++        if (VR.HasVRMagicPose(owner) && (IsA(UGA_Spell_FistOfWind::StaticClass()) || IsA(UGA_Spell_BreathOfDeath::StaticClass())))
++            return MagicScript::FindLookAtRotation(VR.VRMagicOrigin, VR.VRMagicTarget);
+         const FRotator controllerRot = m_MoveComp.Get().GetControllerRotation();

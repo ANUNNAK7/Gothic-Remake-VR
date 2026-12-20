@@ -1,4 +1,4 @@
-# Gothic Remake VR 0.3.500 · Comandi per Quest
+# Gothic Remake VR 0.3.501 · Comandi per Quest
 
 [English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md) · [Français](Controls.fr.md) · **Italiano** · [Português (Brasil)](Controls.pt-BR.md) · [简体中文](Controls.zh-CN.md) · [日本語](Controls.ja.md)
 

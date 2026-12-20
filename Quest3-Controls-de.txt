@@ -1,8 +1,8 @@
-Gothic Remake VR 0.3.500 · Quest-Steuerung
+Gothic Remake VR 0.3.501 · Quest-Steuerung
 
 Quest3-Controls-en.txt · Quest3-Controls-ru.txt · DE · Quest3-Controls-pl.txt · Quest3-Controls-es.txt · Quest3-Controls-fr.txt · Quest3-Controls-it.txt · Quest3-Controls-pt-BR.txt · Quest3-Controls-zh-CN.txt · Quest3-Controls-ja.txt
 
-Installation (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.de.md) · Spielerhandbuch (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.de.md)
+Installation (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.de.md) · Spielerhandbuch (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.de.md)
 
 Beide Steuerungsschemata im Überblick
 
@@ -74,7 +74,7 @@ Arbeitsplätze, Musik und Ruhe
 
 VR-Einstellungen
 
-Öffne über Y das Pausenmenü und drücke dann den rechten Stick. Rechter Stick hoch/runter wählt die Zeile, links/rechts ändert den Wert. A führt aus, X kehrt zur Pause zurück. Die Augenhöhe wird in Zentimetern eingestellt. Vor der Körperkalibrierung zeigt das Menü nur den Versatz. „Ansicht zentrieren“ richtet die Vorwärtsrichtung neu aus. Zurücksetzen stellt Augen-, Hand- und Waffenversatz sowie die Drehschwelle des Körpers wieder her. Zugang am PC über Insert → LuaLoader → Script UI. Weitere Hilfe im Spielerhandbuch (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.de.md).
+Öffne über Y das Pausenmenü und drücke dann den rechten Stick. Rechter Stick hoch/runter wählt die Zeile, links/rechts ändert den Wert. A führt aus, X kehrt zur Pause zurück. Die Augenhöhe wird in Zentimetern eingestellt. Vor der Körperkalibrierung zeigt das Menü nur den Versatz. „Ansicht zentrieren“ richtet die Vorwärtsrichtung neu aus. Zurücksetzen stellt Augen-, Hand- und Waffenversatz sowie die Drehschwelle des Körpers wieder her. Zugang am PC über Insert → LuaLoader → Script UI. Weitere Hilfe im Spielerhandbuch (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.de.md).
 
 Weitere Spielsituationen
 

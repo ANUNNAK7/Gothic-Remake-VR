@@ -1,8 +1,8 @@
-Gothic Remake VR 0.3.500 · Sterowanie na goglach Quest
+Gothic Remake VR 0.3.501 · Sterowanie na goglach Quest
 
 Quest3-Controls-en.txt · Quest3-Controls-ru.txt · Quest3-Controls-de.txt · PL · Quest3-Controls-es.txt · Quest3-Controls-fr.txt · Quest3-Controls-it.txt · Quest3-Controls-pt-BR.txt · Quest3-Controls-zh-CN.txt · Quest3-Controls-ja.txt
 
-Instalacja i aktualizacja (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.pl.md) · Poradnik gracza (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.pl.md)
+Instalacja i aktualizacja (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.pl.md) · Poradnik gracza (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.pl.md)
 
 Przyciski Touch Plus
 

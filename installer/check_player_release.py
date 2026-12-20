@@ -304,11 +304,12 @@ class LauncherCheck {
         trusted = {r["file"]:r for r in json.loads(original_setup.read("files.json")) if vendor_row(r["file"])}
         assert digest(json.dumps(trusted,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()) == VENDOR_MANIFEST_HASH
         old_version = original_setup.read("release.txt").decode("ascii")
-        assert old_version in ("0.3.330", "0.3.359", "0.3.374", "0.3.4", VERSION)
+        assert old_version in ("0.3.330", "0.3.359", "0.3.374", "0.3.4", "0.3.500", VERSION)
     if old_version == VERSION:
         previous=pkg
     else:
-        old_hash={"0.3.4":"e498f06e4f8ac06192886c6a0f570b91a4dbb764a4b45e7eb750393d76c2e3bf",
+        old_hash={"0.3.500":"e626fd0860573ae408486e0ae20bbb350f17b89775bc3d1a3f7e2f3161e3e626",
+                  "0.3.4":"e498f06e4f8ac06192886c6a0f570b91a4dbb764a4b45e7eb750393d76c2e3bf",
                   "0.3.374":"4141d3ddc8f94923ff62b85b1e0e36016d04d540f7cf7d5c50e0c0be8d461119",
                   "0.3.330":"570f70d86e00df0d35cf36e1bcdf3e941e15d270cc3fa8576706cb41ae7ead4a",
                   "0.3.359":"96c5234b2f40a3e2ed5b0ef4a7ecaa6eb430553bfa352c658562adb512c9bb01"}
@@ -328,7 +329,7 @@ class LauncherCheck {
     profile=upgraded["profile"]
     assert not (profile/"scripts/gothic_hero_bench.lua").exists()
     calibration=profile/"data/gothic_vr_player_settings.json"
-    calibration.write_bytes(b'{"version":1,"height":37,"body_turn_limit":72}')
+    calibration.write_bytes(b'{"version":1,"height":37,"body_turn_limit":72,"control_scheme":1}')
     scale=profile/"data/gothic_vr_manual_scale.json"
     scale.write_bytes(b'{"enabled":true,"scale":50}')
     custom=profile/"bindings_oculus_touch.json"

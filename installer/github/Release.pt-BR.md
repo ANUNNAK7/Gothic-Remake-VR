@@ -1,8 +1,10 @@
 ## Português (Brasil)
 
-**[Baixar para Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.pt-BR.md) · [Instalação](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.pt-BR.md) · [Controles](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Controls.pt-BR.md)
+**[Baixar para Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.pt-BR.md) · [Instalação](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.pt-BR.md) · [Controles](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Controls.pt-BR.md)
 
-Novidades desde a versão **0.3.4**
+**0.3.501** · Abrir os menus radiais **B** e **Y** ou alternar entre eles não interrompe mais a caminhada, a corrida ou o sprint.
+
+**Controles e mecânicas de jogo**
 
 - No esquema «Acrobatics», pressione **X** para sacar a arma e pressione de novo para guardá-la. Nesse esquema, clicar no analógico direito não muda mais a arma. Nos menus, **X** continua voltando à tela anterior.
 - **2 · Acrobatics** é o novo esquema padrão. **Y** abre uma roda no pulso esquerdo. A mochila fica no alto, a pausa com as opções de salvar e carregar fica embaixo à direita, e o mapa embaixo à esquerda. Selecione com o botão de segurar da mão livre. **B** continua com as armas e os itens.

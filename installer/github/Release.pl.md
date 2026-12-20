@@ -1,8 +1,10 @@
 ## Polski
 
-**[Pobierz na Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.pl.md) · [Instalacja](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.pl.md) · [Sterowanie](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Controls.pl.md)
+**[Pobierz na Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.pl.md) · [Instalacja](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.pl.md) · [Sterowanie](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Controls.pl.md)
 
-Zmiany od wersji 0.3.4
+**0.3.501** · Otwieranie kół **B** i **Y** oraz przełączanie się między nimi nie przerywa już chodu, biegu ani sprintu.
+
+**Sterowanie i rozgrywka**
 
 - W schemacie „Akrobatyka” naciśnij **X**, aby dobyć broni. Ponowne naciśnięcie **X** ją chowa. W tym schemacie wciśnięcie prawego drążka nie zmienia już broni. W menu **X** nadal służy do powrotu.
 - Domyślny schemat **2 · Akrobatyka** dodaje koło przy lewej dłoni. Naciśnij **Y** i chwyć torbę u góry, menu zapisu i wczytywania na dole po prawej lub mapę na dole po lewej. **B** otwiera koło broni i przedmiotów. Dawny układ znajdziesz pod nazwą **1 · Klasyczny**.
@@ -14,7 +16,7 @@ Zmiany od wersji 0.3.4
 - Przy napiętej cięciwie barki podążają za dłońmi, a prawy łokieć zachowuje kierunek zgięcia przy szybkiej zmianie celu. Zwykły próg obrotu tułowia domyślnie wynosi 30°.
 
 W starym launcherze kliknij **Sprawdź aktualizacje**, a potem przycisk otwierający wydanie na GitHubie.  
-Zamknij grę, rozpakuj cały **GothicVR-0.3.500-Setup-Win64.zip** i uruchom **Setup.exe**.  
+Zamknij grę, rozpakuj cały **GothicVR-0.3.501-Setup-Win64.zip** i uruchom **Setup.exe**.  
 W menu głównym lub na pauzie wciśnij **R3** i wybierz **Ustawienia VR → Schemat sterowania**.
 
 > Zrób kopię zapisów gry. Jeśli przy wczytywaniu zapisu jedyną zmianą jest wersja **GothicVRBridge**, wybierz **Continue anyway** (kontynuuj mimo to), by zachować aktualizację. Jeśli brakuje innych modów, sprawdź je przed kontynuacją. Zapisz grę w nowym slocie.

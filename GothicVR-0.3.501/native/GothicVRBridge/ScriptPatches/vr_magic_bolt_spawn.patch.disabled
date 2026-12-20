@@ -1,0 +1,8 @@
+--- a/Script/GAS/Abilities/Spells/Spells/Base/GA_Spell_SpawnRepeatingProjectile.as
++++ b/Script/GAS/Abilities/Spells/Spells/Base/GA_Spell_SpawnRepeatingProjectile.as
+@@ -9,3 +9,5 @@
+     FVector GetSpawnPositionServer_Scriptable(AGothicCharacter owner, TSubclassOf<UObject> actorToSpawnClass) const
+     {
++        auto VR = UGothicVRInventoryBridge.GetDefaultObject();
++        if (VR.HasVRMagicPose(owner)) return VR.GetVRProjectileSpawnOrigin();
+         const auto spellConfig = GetSpellConfigurationContainer().GetSpellConfig();

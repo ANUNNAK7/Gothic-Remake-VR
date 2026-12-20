@@ -1,8 +1,10 @@
 ## Français
 
-**[Télécharger pour Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.fr.md) · [Installation](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.fr.md) · [Commandes](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Controls.fr.md)
+**[Télécharger pour Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.fr.md) · [Installation](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.fr.md) · [Commandes](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Controls.fr.md)
 
-Nouveautés depuis la **0.3.4**
+**0.3.501** · Ouvrir les roues **B** et **Y** ou passer de l’une à l’autre n’interrompt plus la marche, la course ni le sprint.
+
+**Commandes et mécaniques de jeu**
 
 - Avec le profil « Acrobatics », appuyez sur **X** pour dégainer, puis à nouveau pour rengainer. Dans ce profil, un clic sur le stick droit ne change plus votre arme. Dans les menus, **X** permet toujours de revenir en arrière.
 - Le profil **2 · Acrobatics** est sélectionné par défaut. **Y** ouvre une roue au poignet gauche. Le sac est en haut, la pause avec sauvegarde et chargement en bas à droite, la carte en bas à gauche. Serrez la poignée d’une main libre sur l’icône. **B** garde les armes et les objets.

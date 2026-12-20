@@ -1,8 +1,8 @@
-Gothic Remake VR 0.3.500 • Quest controls
+Gothic Remake VR 0.3.501 • Quest controls
 
 EN · Quest3-Controls-ru.txt · Quest3-Controls-de.txt · Quest3-Controls-pl.txt · Quest3-Controls-es.txt · Quest3-Controls-fr.txt · Quest3-Controls-it.txt · Quest3-Controls-pt-BR.txt · Quest3-Controls-zh-CN.txt · Quest3-Controls-ja.txt
 
-Installation (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.md) · Player guide (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.md)
+Installation (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.md) · Player guide (https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.md)
 
 Quick reference for both layouts
 

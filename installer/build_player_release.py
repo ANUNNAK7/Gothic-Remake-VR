@@ -19,11 +19,12 @@ from github.build_asset_tools import player_asset_files
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = "0.3.500"
+VERSION = "0.3.501"
 MOD = ROOT / ("GothicVR-" + VERSION)
 OUT = ROOT / ("GothicVR-" + VERSION + "-Public")
 ARCHIVE = "GothicVR-" + VERSION + "-Setup-Win64.zip"
 DONOR = next((p for p in (ROOT/ARCHIVE, OUT/ARCHIVE,
+                         ROOT/"GothicVR-0.3.500-Public/GothicVR-0.3.500-Setup-Win64.zip",
                          ROOT/"GothicVR-0.3.4-Public/GothicVR-0.3.4-Setup-Win64.zip",
                          ROOT/"GothicVR-0.3.374-Public/GothicVR-0.3.374-Setup-Win64.zip",
                          ROOT/"GothicVR-0.3.359-Public/GothicVR-0.3.359-Setup-Win64.zip",
@@ -94,8 +95,8 @@ def read_donor(work, archive):
     destination = work / "donor-payload.zip"
     extract_payload(setup, destination)
     with zipfile.ZipFile(destination) as base:
-        if base.read("release.txt").decode("ascii").strip() not in ("0.3.330", "0.3.359", "0.3.374", "0.3.4", VERSION):
-            raise ValueError("Supply the 0.3.4 or matching GothicVR public setup ZIP as the build dependency donor.")
+        if base.read("release.txt").decode("ascii").strip() not in ("0.3.330", "0.3.359", "0.3.374", "0.3.4", "0.3.500", VERSION):
+            raise ValueError("Supply the 0.3.500 or matching GothicVR public setup ZIP as the build dependency donor.")
         if len(set(base.namelist())) != len(base.namelist()):
             raise ValueError("Duplicate entries in donor payload")
         rows = {r["file"]: r for r in json.loads(base.read("files.json")) if vendor_row(r["file"])}
@@ -258,7 +259,7 @@ def build(work, donor=DONOR, development_plugins=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--donor", type=Path, default=DONOR, help="GothicVR 0.3.4 or matching public Setup Win64 ZIP")
+    parser.add_argument("--donor", type=Path, default=DONOR, help="GothicVR 0.3.500 or matching public Setup Win64 ZIP")
     parser.add_argument("--development-plugins", action="store_true", help="Package locally rebuilt finger/cursor DLLs; gameplay assets and donor runtimes remain pinned")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)

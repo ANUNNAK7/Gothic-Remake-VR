@@ -1,18 +1,18 @@
-# Gothic Remake VR 0.3.500 · Installation
+# Gothic Remake VR 0.3.501 · Installation
 
 [English](Install.md) · [Русский](Install.ru.md) · **Deutsch** · [Polski](Install.pl.md) · [Español](Install.es.md) · [Français](Install.fr.md) · [Italiano](Install.it.md) · [Português (Brasil)](Install.pt-BR.md) · [简体中文](Install.zh-CN.md) · [日本語](Install.ja.md)
 
-**[GothicVR-0.3.500-Setup-Win64.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)**
+**[GothicVR-0.3.501-Setup-Win64.zip](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)**
 
 > Sichere deine Spielstände. Hat sich beim Laden nur die Version von **GothicVRBridge** geändert, wähle **Continue anyway** (trotzdem fortfahren), um das Update zu behalten. Prüfe fehlende Mods zuerst. Speichere anschließend in einem neuen Slot.
 
-**Update von 0.3.4** · Wähle im Launcher „Nach Updates suchen“ → „Version 0.3.500 auf GitHub öffnen“. Beende Gothic, entpacke das Windows-Archiv vollständig in einen neuen Ordner und starte **Setup.exe**. Verwende danach die Verknüpfung **GothicVR 0.3.500**.
+**Update von 0.3.500** · Wähle im Launcher „Nach Updates suchen“ → „Version 0.3.501 auf GitHub öffnen“. Beende Gothic, entpacke das Windows-Archiv vollständig in einen neuen Ordner und starte **Setup.exe**. Verwende danach die Verknüpfung **GothicVR 0.3.501**.
 
-Schließe den alten Launcher. Vorbereitete Ressourcen aus 0.3.4 kannst du erneut auswählen. Kalibrierung, Tastenbelegung und VR-Laufzeit bleiben erhalten. Setup und die Menüs der Mod unterstützen Deutsch, Englisch, Russisch, Polnisch und Spanisch.
+Schließe den alten Launcher. Vorbereitete Ressourcen aus 0.3.500 kannst du erneut auswählen. Kalibrierung, Tastenbelegung und VR-Laufzeit bleiben erhalten. Setup und die Menüs der Mod unterstützen Deutsch, Englisch, Russisch, Polnisch und Spanisch.
 
 1. Installiere die Steam-Version von Gothic 1 Remake für Windows x64, **Build106_CL176207**. Starte das Spiel einmal und beende es. Unter **Verwalten → Lokale Dateien durchsuchen** öffnet Steam den Ordner mit **G1R**.
 
-2. Entpacke **GothicVR-0.3.500-Setup-Win64.zip** vollständig in einen beschreibbaren Ordner. Lass **Setup.exe**, **GothicVR.exe**, **AssetTools/** und die Anleitungen beieinander.
+2. Entpacke **GothicVR-0.3.501-Setup-Win64.zip** vollständig in einen beschreibbaren Ordner. Lass **Setup.exe**, **GothicVR.exe**, **AssetTools/** und die Anleitungen beieinander.
 
 3. Für abtrennbare Modellteile, Materialien, Staffeleien, Maltexturen, die Windkorrektur und Berührungsgeräusche der Hände starte zuerst **AssetTools/Prepare-PlayerAssets.cmd**. Wähle deine installierte Spielkopie. Das Werkzeug liest deren Dateien und lädt die vorgesehenen Versionen seiner Werkzeuge und Abhängigkeiten herunter. Merke dir den ausgegebenen Zielordner. Über Setup kannst du diese Inhalte auch später ergänzen.
 

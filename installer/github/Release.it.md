@@ -1,8 +1,10 @@
 ## Italiano
 
-**[Scarica per Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.it.md) · [Installazione](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.it.md) · [Comandi](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Controls.it.md)
+**[Scarica per Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.it.md) · [Installazione](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.it.md) · [Comandi](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Controls.it.md)
 
-Novità dalla versione **0.3.4**
+**0.3.501** · Aprire le ruote **B** e **Y** o passare dall’una all’altra non interrompe più la camminata, la corsa o lo scatto.
+
+**Comandi e meccaniche di gioco**
 
 - Con lo schema «Acrobatics», premi **X** per estrarre l’arma e di nuovo **X** per riporla. In questo schema la pressione dello stick destro non cambia più l’arma. Nei menu **X** permette ancora di tornare indietro.
 - Il nuovo schema predefinito è **2 · Acrobatics**. **Y** apre una ruota al polso sinistro. In alto trovi la borsa, in basso a destra la pausa con salvataggio e caricamento, in basso a sinistra la mappa. Seleziona con la presa di una mano libera. **B** resta dedicato ad armi e oggetti.

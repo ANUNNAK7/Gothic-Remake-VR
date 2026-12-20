@@ -1,8 +1,8 @@
-# Gothic Remake VR 0.3.500 · Poradnik gracza
+# Gothic Remake VR 0.3.501 · Poradnik gracza
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · **Polski** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-**[Pobierz na Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [Kod źródłowy](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
+**[Pobierz na Windows](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [Kod źródłowy](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
 
 [Instalacja i aktualizacja](Install.pl.md) · [Sterowanie na goglach Quest](Controls.pl.md)
 
@@ -10,12 +10,14 @@
 
 ## Pierwsze kroki w Kolonii
 
-1. Przygotuj komputer z systemem Windows x64 i grę ze Steam w wersji **Build106_CL176207**. Włącz grę raz w zwykłym trybie, zamknij ją i zrób kopię zapisów. Ze [strony wydania](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) pobierz **GothicVR-0.3.500-Setup-Win64.zip** i rozpakuj całość. W launcherze 0.3.4 wybierz **Sprawdź aktualizacje** i kliknij przycisk z numerem nowej wersji, by otworzyć tę samą stronę.
-2. Jeśli chcesz dodatkowych modeli i odgłosów kontaktu dłoni, uruchom `AssetTools/Prepare-PlayerAssets.cmd` i wskaż swoją kopię gry. Możesz też ponownie wykorzystać zasoby przygotowane dla 0.3.4. Otwórz **Setup.exe**, wybierz folder gry i przygotowanych zasobów, a następnie kliknij **Zainstaluj**.
-3. Podłącz gogle i oba kontrolery. Wybierz **Tryb VR…**, a następnie **Graj w VR**. Jeżeli Gothic wyświetli listę modyfikacji, włącz **GothicVRBridge**. Następnym razem użyj **GothicVR.exe** lub skrótu z numerem 0.3.500.
+1. Przygotuj komputer z systemem Windows x64 i grę ze Steam w wersji **Build106_CL176207**. Włącz grę raz w zwykłym trybie, zamknij ją i zrób kopię zapisów. Ze [strony wydania](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501) pobierz **GothicVR-0.3.501-Setup-Win64.zip** i rozpakuj całość. W launcherze 0.3.500 wybierz **Sprawdź aktualizacje** i kliknij przycisk z numerem nowej wersji, by otworzyć tę samą stronę.
+2. Jeśli chcesz dodatkowych modeli i odgłosów kontaktu dłoni, uruchom `AssetTools/Prepare-PlayerAssets.cmd` i wskaż swoją kopię gry. Możesz też ponownie wykorzystać zasoby przygotowane dla 0.3.500. Otwórz **Setup.exe**, wybierz folder gry i przygotowanych zasobów, a następnie kliknij **Zainstaluj**.
+3. Podłącz gogle i oba kontrolery. Wybierz **Tryb VR…**, a następnie **Graj w VR**. Jeżeli Gothic wyświetli listę modyfikacji, włącz **GothicVRBridge**. Następnym razem użyj **GothicVR.exe** lub skrótu z numerem 0.3.501.
 4. W menu głównym wciśnij prawy drążek (**R3**). W **Ustawieniach VR** wybierz grę na siedząco lub na stojąco. W wierszu **Autokalibracja rąk** naciśnij **A**. Popatrz przed siebie i na sekundę rozłóż ręce na boki na wysokości barków. Gdy grasz na siedząco, wychyl prawy drążek w dół, żeby kucnąć i sięgnąć do podłogi.
 
-## Co się zmieniło od wersji 0.3.4
+**0.3.501** · Otwieranie kół **B** i **Y** oraz przełączanie się między nimi nie przerywa już chodu, biegu ani sprintu.
+
+## Sterowanie i rozgrywka
 
 - **Koła wyboru i broń.** W domyślnym schemacie **2 · Akrobatyka** przycisk **Y** otwiera koło przy lewej dłoni. Chwyć torbę u góry, aby otworzyć ekwipunek. Na dole po prawej znajdziesz pauzę, zapis i wczytywanie, a po lewej papierową mapę. **B** otwiera koło broni i przedmiotów przy prawej dłoni. Podczas eksploracji **X** dobywa lub chowa broń. W menu **X** służy do powrotu. Poprzedni układ wybierzesz w **Ustawienia VR → Schemat sterowania → 1 · Klasyczny**.
 - **Ruch i przewroty.** Odchyl lekko lewy drążek, żeby iść, lub mocniej, żeby biec. Dwa pełne wychylenia w tę samą stronę w ciągu 0,36 s włączają sprint. Między ruchami wróć do środka. Drugie wychylenie przytrzymaj. Po nauce akrobatyki u nauczyciela w grze wybierz kierunek lewym drążkiem i dwa razy w ciągu 0,30 s naciśnij lewy przycisk chwytu. Puść go całkowicie między naciśnięciami. Bohater wykona przewrót. Obrót kamery można wyłączyć oddzielnie.

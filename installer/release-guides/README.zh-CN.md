@@ -1,8 +1,8 @@
-# Gothic Remake VR 0.3.500 · 玩家指南
+# Gothic Remake VR 0.3.501 · 玩家指南
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · **简体中文** · [日本語](README.ja.md)
 
-**[下载 Windows 版](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [源代码](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
+**[下载 Windows 版](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [源代码](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
 
 [安装与更新](Install.zh-CN.md) · [Quest 操作指南](Controls.zh-CN.md)
 
@@ -10,12 +10,14 @@
 
 ## 第一次进入矿区
 
-1. 准备 Windows x64 和 Steam 版游戏 **Build106_CL176207**。先按普通模式启动一次，退出游戏并备份存档。在[发布页](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500)下载 **GothicVR-0.3.500-Setup-Win64.zip**，完整解压。用 0.3.4 的旧启动器也可以先点 **Check for updates**，再点显示新版本的按钮打开发布页。
-2. 如需额外的模型和手掌碰撞音效等资源，对本机游戏运行 `AssetTools/Prepare-PlayerAssets.cmd`。也可沿用已为 0.3.4 准备好的目录。打开 **Setup.exe**，指定游戏目录和准备好的可选资源目录，再点 **Install**。
-3. 连接头显和两只控制器，点 **VR runtime…** 选择运行环境，再点 **Play in VR**。如果游戏显示模组列表，启用 **GothicVRBridge**。以后使用 **GothicVR.exe** 或 0.3.500 的快捷方式启动。
+1. 准备 Windows x64 和 Steam 版游戏 **Build106_CL176207**。先按普通模式启动一次，退出游戏并备份存档。在[发布页](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501)下载 **GothicVR-0.3.501-Setup-Win64.zip**，完整解压。用 0.3.500 的旧启动器也可以先点 **Check for updates**，再点显示新版本的按钮打开发布页。
+2. 如需额外的模型和手掌碰撞音效等资源，对本机游戏运行 `AssetTools/Prepare-PlayerAssets.cmd`。也可沿用已为 0.3.500 准备好的目录。打开 **Setup.exe**，指定游戏目录和准备好的可选资源目录，再点 **Install**。
+3. 连接头显和两只控制器，点 **VR runtime…** 选择运行环境，再点 **Play in VR**。如果游戏显示模组列表，启用 **GothicVRBridge**。以后使用 **GothicVR.exe** 或 0.3.501 的快捷方式启动。
 4. 在主菜单按下右摇杆（**R3**），进入 **VR Settings**（VR 设置），选择站姿或坐姿。在 **Auto-calibrate arms**（自动校准手臂）一项按 **A**，目视前方，双臂向两侧平举至肩高约一秒。坐着玩时将右摇杆向下拨即可蹲下拾取地上的东西。
 
-## 从 0.3.4 更新后有哪些变化
+**0.3.501** · 修复了打开或切换 **B** 和 **Y** 轮盘时行走、奔跑或冲刺中断的问题。
+
+## 操作与玩法
 
 - **轮盘和武器**。默认采用 **2 · Acrobatics**（杂技）。按 **Y** 打开左手轮盘，把空着的手伸到图标旁，按握把键选择。上方是背包，右下是暂停和存读档，左下是纸质地图。**B** 在右手打开武器和物品轮盘。探索时按 **X** 拔出或收起武器，菜单中 **X** 返回。旧布局可在 **VR Settings → Control scheme → 1 · Classic** 中选择。
 - **走跑、冲刺和翻滚**。轻推左摇杆走路，推得更远就跑。在 0.36 秒内往同一方向推到底两次，中间回中，第二次保持推到底即可冲刺。在游戏中向老师学会杂技后，推住左摇杆选方向，在 0.30 秒内捏两次左手握把键即可翻滚。中间要完全松手。可单独关闭翻滚镜头。

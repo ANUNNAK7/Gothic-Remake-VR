@@ -1,8 +1,10 @@
 ## 日本語
 
-**[Windows 版をダウンロード](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/README.ja.md) · [インストール](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Install.ja.md) · [操作ガイド](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.500/installer/release-guides/Controls.ja.md)
+**[Windows 版をダウンロード](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [README](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/README.ja.md) · [インストール](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Install.ja.md) · [操作ガイド](https://github.com/ANUNNAK7/Gothic-Remake-VR/blob/v0.3.501/installer/release-guides/Controls.ja.md)
 
-0.3.4 からの変更点
+**0.3.501** · **B** と **Y** のホイールを開いたり切り替えたりしても、歩き・走り・ダッシュが途切れなくなりました。
+
+**操作方法とゲームの仕組み**
 
 - 「Acrobatics」では **X** で武器を構え、もう一度押すとしまいます。この設定では右スティックの押し込みによる武器の切り替えはありません。メニューでは引き続き **X** で戻ります。
 - 初期設定は「2 · Acrobatics」です。左手の **Y** ホイールから上のバッグで所持品、右下でポーズとセーブ、左下で紙の地図を選べます。右手の **B** は武器とアイテム用です。以前の配置も「1 · Classic」で選べます。
@@ -14,7 +16,7 @@
 - 弓を引いている間は両手の向きに肩が追従します。素早く狙いを変えたときの右肘の反転と袖の遅れを抑えました。通常の胴体の追従角度は初期値 30° です。
 
 旧ランチャーの **Check for updates** を押し、表示されたボタンから GitHub のリリースページを開きます。  
-ゲームを終了し、**GothicVR-0.3.500-Setup-Win64.zip** をすべて展開して **Setup.exe** から更新します。  
+ゲームを終了し、**GothicVR-0.3.501-Setup-Win64.zip** をすべて展開して **Setup.exe** から更新します。  
 メインメニューかポーズ中に **R3** を押し、**VR Settings → Control scheme** で操作方法を選べます。
 
 > セーブデータをバックアップしてください。読み込み時の変更点が **GothicVRBridge** のバージョンだけなら、**Continue anyway**（そのまま続行）で更新を維持できます。ほかの MOD が不足している場合は先に確認し、新しいスロットに保存してください。

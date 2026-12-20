@@ -1,8 +1,8 @@
-# Gothic Remake VR 0.3.500 · プレイヤーガイド
+# Gothic Remake VR 0.3.501 · プレイヤーガイド
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-**[Windows 版をダウンロード](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Setup-Win64.zip)** · [ソースコード](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.500/GothicVR-0.3.500-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
+**[Windows 版をダウンロード](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Setup-Win64.zip)** · [ソースコード](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/download/v0.3.501/GothicVR-0.3.501-Source.zip) · [Discord](https://discord.gg/gy4ZkfgCB) · [YouTube](https://www.youtube.com/@nibiruplanet/videos)
 
 [インストールと更新](Install.ja.md) · [Quest の操作ガイド](Controls.ja.md)
 
@@ -10,12 +10,14 @@
 
 ## 初めてコロニーに入るとき
 
-1. Windows x64 と Steam 版 **Build106_CL176207** を用意します。ゲームを一度通常起動して終了し、セーブデータをバックアップします。[配布ページ](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.500) から **GothicVR-0.3.500-Setup-Win64.zip** をダウンロードし、すべて展開します。0.3.4 のランチャーでは **Check for updates** を押し、新バージョンのボタンで配布ページを開けます。
-2. 追加モデルや接触音などを使う場合は、手元のゲームに対して `AssetTools/Prepare-PlayerAssets.cmd` を実行します。0.3.4 で準備したフォルダーも再利用できます。**Setup.exe** でゲームと追加アセットの場所を指定して **Install** を押します。
-3. ヘッドセットと両手のコントローラーを接続し、**VR runtime…** で実行環境を選び、**Play in VR** を押します。MOD 一覧が出たら **GothicVRBridge** を有効にします。次回は **GothicVR.exe** か 0.3.500 のショートカットで起動できます。
+1. Windows x64 と Steam 版 **Build106_CL176207** を用意します。ゲームを一度通常起動して終了し、セーブデータをバックアップします。[配布ページ](https://github.com/ANUNNAK7/Gothic-Remake-VR/releases/tag/v0.3.501) から **GothicVR-0.3.501-Setup-Win64.zip** をダウンロードし、すべて展開します。0.3.500 のランチャーでは **Check for updates** を押し、新バージョンのボタンで配布ページを開けます。
+2. 追加モデルや接触音などを使う場合は、手元のゲームに対して `AssetTools/Prepare-PlayerAssets.cmd` を実行します。0.3.500 で準備したフォルダーも再利用できます。**Setup.exe** でゲームと追加アセットの場所を指定して **Install** を押します。
+3. ヘッドセットと両手のコントローラーを接続し、**VR runtime…** で実行環境を選び、**Play in VR** を押します。MOD 一覧が出たら **GothicVRBridge** を有効にします。次回は **GothicVR.exe** か 0.3.501 のショートカットで起動できます。
 4. メインメニューで右スティックを押し込みます（**R3**）。**VR Settings** で立位か座位を選び、**Auto-calibrate arms** で **A** を押します。正面を向き、肩の高さで両腕を左右に約 1 秒広げます。座位で床の物を取るには、右スティックを下に倒してしゃがみます。
 
-## 0.3.4 からの変更点
+**0.3.501** · **B** と **Y** のホイールを開いたり切り替えたりしても、歩き・走り・ダッシュが途切れなくなりました。
+
+## 操作方法とゲームの仕組み
 
 - **手元のメニューと武器**　初期設定の **2 · Acrobatics** では、**Y** で左手のホイールが開きます。空いている手を上のバッグ、右下のポーズメニュー、左下の紙の地図のいずれかに近づけてグリップを握ります。**B** は右手の武器とアイテム用です。探索中は **X** で武器を抜いたりしまったりします。メニューでは **X** で戻ります。従来の操作は **VR Settings → Control scheme → 1 · Classic** にあります。
 - **移動とローリング**　左スティックを浅く倒して歩き、深く倒して走ります。同じ方向へ 0.36 秒以内に 2 回倒し切るとダッシュします。途中で中央に戻し、2 回目は倒したままにします。ゲーム内でアクロバットを教わったら、方向を指定し、左のグリップを 0.30 秒以内に 2 回握ると、その方向へ転がれます。グリップは途中で完全に離します。カメラの回転は個別にオフにできます。

@@ -1,4 +1,4 @@
-# Gothic Remake VR 0.3.500 · Quest 操作指南
+# Gothic Remake VR 0.3.501 · Quest 操作指南
 
 [English](Controls.md) · [Русский](Controls.ru.md) · [Deutsch](Controls.de.md) · [Polski](Controls.pl.md) · [Español](Controls.es.md) · [Français](Controls.fr.md) · [Italiano](Controls.it.md) · [Português (Brasil)](Controls.pt-BR.md) · **简体中文** · [日本語](Controls.ja.md)
 

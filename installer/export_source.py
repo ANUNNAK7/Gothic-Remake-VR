@@ -7,7 +7,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = "0.3.500"
+VERSION = "0.3.501"
 MOD = ROOT / ("GothicVR-" + VERSION)
 TEMPLATES = HERE / "github"
 RELEASE = ROOT / (MOD.name + "-Public")
